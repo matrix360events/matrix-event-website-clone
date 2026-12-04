@@ -1,0 +1,320 @@
+[
+  {
+    "name": "Construction Conclave",
+    "category": "Conferences",
+    "place": "Dubai",
+    "image": "conclave"
+  },
+  {
+    "name": "Driving Steel Conferences",
+    "category": "Conferences",
+    "place": "Pattaya \u00b7 Abu Dhabi",
+    "image": "driving"
+  },
+  {
+    "name": "Steel Manufacturing Conference",
+    "category": "Conferences",
+    "place": "Hong Kong",
+    "image": null
+  },
+  {
+    "name": "Tata Steel HRM Conference",
+    "category": "Conferences",
+    "place": "Hong Kong",
+    "image": null
+  },
+  {
+    "name": "Indian Institute of Metallurgy Exhibition & Convention",
+    "category": "Conferences",
+    "place": "Kolkata",
+    "image": "metallurgy"
+  },
+  {
+    "name": "Tata BlueScope Lysaght Conference",
+    "category": "Conferences",
+    "place": "3 cities",
+    "image": null
+  },
+  {
+    "name": "Tata Tiscon ReadyBuild Conference",
+    "category": "Conferences",
+    "place": "",
+    "image": null
+  },
+  {
+    "name": "Tata Tinplate \u2014 International Conference on Tinplate Packaging",
+    "category": "Conferences",
+    "place": "",
+    "image": null
+  },
+  {
+    "name": "INSEAD Alumni Meet",
+    "category": "Conferences",
+    "place": "",
+    "image": null
+  },
+  {
+    "name": "Samvaad Tribal Conclave",
+    "category": "Conferences",
+    "place": "",
+    "image": null
+  },
+  {
+    "name": "Tata Steel Kalinganagar Plant Launch",
+    "category": "Launches",
+    "place": "India",
+    "image": "launch"
+  },
+  {
+    "name": "Tata BlueScope Plant Launch",
+    "category": "Launches",
+    "place": "",
+    "image": null
+  },
+  {
+    "name": "JCAPCPL Plant Launch",
+    "category": "Launches",
+    "place": "",
+    "image": null
+  },
+  {
+    "name": "Tata Steel Galvano Launch",
+    "category": "Launches",
+    "place": "6 cities",
+    "image": null
+  },
+  {
+    "name": "Tata Structura Launch",
+    "category": "Launches",
+    "place": "2 cities",
+    "image": null
+  },
+  {
+    "name": "Tata BlueScope Durashine Launch",
+    "category": "Launches",
+    "place": "9 cities",
+    "image": null
+  },
+  {
+    "name": "Lafarge Concreto Launch",
+    "category": "Launches",
+    "place": "4 cities",
+    "image": null
+  },
+  {
+    "name": "Tata Steel Aspire Launch",
+    "category": "Launches",
+    "place": "Jamshedpur",
+    "image": null
+  },
+  {
+    "name": "Tata Astrum Super Launch",
+    "category": "Launches",
+    "place": "The Westin, Kolkata \u00b7 March 2019",
+    "image": "astrum-stage"
+  },
+  {
+    "name": "Tata Steelium Launch",
+    "category": "Launches",
+    "place": "Colombo",
+    "image": null
+  },
+  {
+    "name": "Shikhar Launch",
+    "category": "Launches",
+    "place": "",
+    "image": null
+  },
+  {
+    "name": "Tata Steelium 10th Anniversary",
+    "category": "Celebrations",
+    "place": "Vienna",
+    "image": "vienna"
+  },
+  {
+    "name": "Tata Steel CRC West 25th Anniversary",
+    "category": "Celebrations",
+    "place": "",
+    "image": null
+  },
+  {
+    "name": "Tata Tubes 50 Years",
+    "category": "Celebrations",
+    "place": "Jamshedpur",
+    "image": null
+  },
+  {
+    "name": "Tata Steel & L&T \u2014 Structural Symphony",
+    "category": "Celebrations",
+    "place": "",
+    "image": null
+  },
+  {
+    "name": "Tata Tiscon 1 Million Tonnes Celebration",
+    "category": "Celebrations",
+    "place": "",
+    "image": null
+  },
+  {
+    "name": "Tata Structura Anniversary Celebrations",
+    "category": "Celebrations",
+    "place": "",
+    "image": null
+  },
+  {
+    "name": "Tata Metaliks Celebrations",
+    "category": "Celebrations",
+    "place": "",
+    "image": null
+  },
+  {
+    "name": "Tata Tubes Parivaar Meet",
+    "category": "Partner programmes",
+    "place": "ITC \u00b7 Manesar",
+    "image": null
+  },
+  {
+    "name": "Tata Steel Tubes / Pipes Division Meets",
+    "category": "Partner programmes",
+    "place": "Dubai \u00b7 Malaysia \u00b7 Kuala Lumpur \u00b7 Vietnam \u00b7 Cambodia \u00b7 Shanghai",
+    "image": null
+  },
+  {
+    "name": "Tata Tiscon Parivaar Meets",
+    "category": "Partner programmes",
+    "place": "Beijing \u00b7 Bali \u00b7 Istanbul \u00b7 Moscow \u00b7 St. Petersburg \u00b7 Cape Town",
+    "image": "beijing-conference"
+  },
+  {
+    "name": "Tata Steel Flat Products Meets",
+    "category": "Partner programmes",
+    "place": "Mauritius \u00b7 Hong Kong \u00b7 Bali",
+    "image": null
+  },
+  {
+    "name": "Tata Steel TQM Meets",
+    "category": "Partner programmes",
+    "place": "Bali \u00b7 Rome",
+    "image": null
+  },
+  {
+    "name": "International partner meets",
+    "category": "Partner programmes",
+    "place": "Langkawi \u00b7 Switzerland",
+    "image": null
+  },
+  {
+    "name": "Tata Tiscon ReadyBuild Meet",
+    "category": "Partner programmes",
+    "place": "Singapore",
+    "image": null
+  },
+  {
+    "name": "Tata Agrico Meet",
+    "category": "Partner programmes",
+    "place": "Istanbul",
+    "image": null
+  },
+  {
+    "name": "BPRS Meets",
+    "category": "Partner programmes",
+    "place": "Barcelona \u00b7 Madrid",
+    "image": "spain-performance"
+  },
+  {
+    "name": "Tata Steel Engineering & Projects Meet",
+    "category": "Partner programmes",
+    "place": "Bangkok",
+    "image": null
+  },
+  {
+    "name": "Tata Steel Dealer Meets",
+    "category": "Partner programmes",
+    "place": "Multiple locations",
+    "image": null
+  },
+  {
+    "name": "Tata Tiscon Dealer Conferences",
+    "category": "Partner programmes",
+    "place": "",
+    "image": null
+  },
+  {
+    "name": "Regional Distributor Meets",
+    "category": "Partner programmes",
+    "place": "Across brands",
+    "image": null
+  },
+  {
+    "name": "Influencer Meets",
+    "category": "Partner programmes",
+    "place": "",
+    "image": null
+  },
+  {
+    "name": "Gopalpur Beach Festival",
+    "category": "Festivals",
+    "place": "",
+    "image": null
+  },
+  {
+    "name": "Kalinganagar Festival",
+    "category": "Festivals",
+    "place": "",
+    "image": null
+  },
+  {
+    "name": "Rajgir Mahotsav",
+    "category": "Festivals",
+    "place": "",
+    "image": null
+  },
+  {
+    "name": "West Bengal Tourism Festival",
+    "category": "Festivals",
+    "place": "",
+    "image": null
+  },
+  {
+    "name": "TBEM Excellence Awards Celebrations",
+    "category": "Awards & engagement",
+    "place": "Jamshedpur",
+    "image": null
+  },
+  {
+    "name": "Tata Building India Felicitation Ceremonies",
+    "category": "Awards & engagement",
+    "place": "",
+    "image": null
+  },
+  {
+    "name": "Long Products ABP Meet",
+    "category": "Awards & engagement",
+    "place": "Kolkata",
+    "image": null
+  },
+  {
+    "name": "ABP Meets",
+    "category": "Awards & engagement",
+    "place": "Across brands",
+    "image": null
+  },
+  {
+    "name": "MD Dinners",
+    "category": "Awards & engagement",
+    "place": "Jamshedpur \u00b7 Multiple years",
+    "image": null
+  },
+  {
+    "name": "Senior Leadership Meet",
+    "category": "Awards & engagement",
+    "place": "Kolkata",
+    "image": null
+  },
+  {
+    "name": "Musical Talent Hunt with Vivanta Kolkata",
+    "category": "Awards & engagement",
+    "place": "Kolkata \u00b7 7 February 2025",
+    "image": null
+  }
+]

@@ -1,0 +1,22 @@
+# Generated output and dependencies
+/dist/
+/node_modules/
+# Local customer/test records and configuration
+/.preview-records/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+# Private source material
+/review/
+/LAUNCH_CHECK.md
+/PROJECT_STORIES_SOURCES.md
+/REDESIGN_NOTES.md
+/VIDEO_PLACEMENT_PLAN.md
+/WEBSITE_STRATEGY.md
+# Local logs and OS files
+*.log
+.DS_Store
+Thumbs.db
