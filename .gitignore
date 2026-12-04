@@ -1,14 +1,19 @@
 # Generated output and dependencies
 /dist/
+/public/
+.vercel/
 /node_modules/
 # Local customer/test records and configuration
 /.preview-records/
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 *.p12
 *.pfx
+*.csv.export
+Matrix_Events_Enquiries*.csv
 # Private source material
 /review/
 /LAUNCH_CHECK.md
