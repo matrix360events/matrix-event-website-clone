@@ -1,0 +1,23 @@
+# Render Blueprint - optional. Vercel is the primary host; use this if the mentor wants the site
+# (or just its /api backend) on Render. See docs/MIGRATION.md, "Option: Render".
+services:
+  - type: web
+    name: matrix-events-website
+    runtime: node
+    region: singapore        # closest Render region to India
+    plan: starter            # a paid plan: the free plan sleeps when idle, which would delay form submissions
+    buildCommand: npm test
+    startCommand: node server/node-server.mjs
+    healthCheckPath: /api/health
+    autoDeploy: false        # deploy deliberately until the migration is approved
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: SUPABASE_URL
+        sync: false          # entered in the Render dashboard, never committed
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: PUBLIC_ORIGIN
+        sync: false          # only when Render sits behind the Vercel domain

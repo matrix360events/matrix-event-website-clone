@@ -1,0 +1,60 @@
+# Matrix Events website on the Hostinger VPS, behind the Traefik proxy that already serves n8n.
+# Lives at /docker/matrix-events/docker-compose.yml with the repository checked out in ./src.
+# It does not touch the n8n project: it only joins n8n's proxy network and adds its own routing labels.
+#   .env      routing values (copy from routing.env.example)  - read by Compose
+#   app.env   Supabase keys  (copy from app.env.example)      - passed into the container; chmod 600
+name: matrix-events
+
+services:
+  web:
+    build:
+      context: ./src
+      dockerfile: deploy/hostinger/Dockerfile
+    image: matrix-events-website:local
+    container_name: matrix-events-web
+    restart: unless-stopped
+    env_file: app.env
+    environment:
+      PORT: "8080"
+      TRUST_PROXY: "1"
+    ports:
+      - "127.0.0.1:${LOCAL_PORT:-3080}:8080"   # for checks from the VPS itself; not reachable from outside
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 256m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - proxy
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${TRAEFIK_NETWORK:?set TRAEFIK_NETWORK in .env}
+      # HTTPS
+      - traefik.http.routers.matrix-events.rule=Host(`${SITE_HOST:?set SITE_HOST in .env}`)
+      - traefik.http.routers.matrix-events.entrypoints=${TRAEFIK_HTTPS_ENTRYPOINT:?set TRAEFIK_HTTPS_ENTRYPOINT in .env}
+      - traefik.http.routers.matrix-events.tls=true
+      - traefik.http.routers.matrix-events.tls.certresolver=${TRAEFIK_CERTRESOLVER:?set TRAEFIK_CERTRESOLVER in .env}
+      - traefik.http.routers.matrix-events.service=matrix-events
+      # HTTP -> HTTPS (has no effect if the proxy already redirects every HTTP request)
+      - traefik.http.routers.matrix-events-http.rule=Host(`${SITE_HOST:?set SITE_HOST in .env}`)
+      - traefik.http.routers.matrix-events-http.entrypoints=${TRAEFIK_HTTP_ENTRYPOINT:?set TRAEFIK_HTTP_ENTRYPOINT in .env}
+      - traefik.http.routers.matrix-events-http.middlewares=matrix-events-https
+      - traefik.http.routers.matrix-events-http.service=matrix-events
+      - traefik.http.middlewares.matrix-events-https.redirectscheme.scheme=https
+      - traefik.http.middlewares.matrix-events-https.redirectscheme.permanent=true
+      # Where Traefik sends traffic inside the container
+      - traefik.http.services.matrix-events.loadbalancer.server.port=8080
+
+networks:
+  proxy:
+    name: ${TRAEFIK_NETWORK:?set TRAEFIK_NETWORK in .env}
+    external: true

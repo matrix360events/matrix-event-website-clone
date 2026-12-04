@@ -1,0 +1,19 @@
+# Only web/, worker/, platform/, server/ and package.json go into the image.
+.git
+.github
+.vercel
+.openai
+node_modules
+dist
+public
+tests
+docs
+supabase
+scripts
+deploy/**/*.env
+*.env
+.env
+.env.*
+*.csv
+*.pem
+*.key
