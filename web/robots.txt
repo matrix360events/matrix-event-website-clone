@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin.html
 Disallow: /api/
 Disallow: /subscription.html
-Sitemap: https://matrix-events-experience.matrix360consulting.chatgpt.site/sitemap.xml
+Sitemap: https://matrix360events.com/sitemap.xml

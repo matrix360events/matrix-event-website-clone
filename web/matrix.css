@@ -463,3 +463,49 @@ dialog::backdrop{background:rgba(6,5,18,.82);backdrop-filter:blur(4px)}
 img[src*="astrum-arrival"]{object-position:50% 100%}
 #rig[data-state=show] .heads circle{stroke:rgba(243,183,106,.45);stroke-width:1}
 .ws-media .shot-main img[src*="vienna"]{aspect-ratio:700/264}
+
+/* Editorial trust and archive experience — Dec 2026 */
+.hero h1{font-size:clamp(50px,8vw,132px);max-width:15ch}
+.hero-lede{max-width:52ch}
+.mx-hero-contact{display:inline-flex;align-items:center;min-height:50px;font-weight:600;text-underline-offset:5px}
+.mx-promise{background:var(--light);color:var(--ink);padding-block:clamp(66px,8vw,120px)}
+.mx-promise-inner{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,7vw,110px);align-items:start}
+.mx-promise h2,.mx-archive-call h2,.mx-share h2{font-size:clamp(42px,5.5vw,88px);line-height:.99;margin:14px 0 24px}
+.mx-promise .kicker{color:var(--teal-deep)}
+.mx-promise .btn-ghost{color:var(--ink);border-color:var(--ink-mute)}
+.mx-promise .btn-ghost:hover{background:#e1dfe9}
+.mx-intro{font-size:clamp(18px,1.5vw,23px);max-width:42ch;color:var(--ink-mute)}
+.mx-principles{display:grid;grid-template-columns:1fr 1fr;gap:24px 36px}
+.mx-principles article{border-top:1px solid #aaa6bd;padding-top:16px}
+.mx-principles article span{color:var(--teal-deep);font-size:13px;font-weight:700;letter-spacing:.08em}
+.mx-principles h3{font-size:20px;line-height:1.2;margin:12px 0 9px}
+.mx-principles p{color:var(--ink-mute);font-size:16px}
+.mx-evidence{padding:clamp(26px,4vw,62px);background:var(--house-3);border:1px solid var(--line)}
+.mx-evidence h3{font-size:clamp(32px,3.4vw,54px);line-height:1.1;margin:15px 0 28px}
+.mx-evidence .link{display:inline-block;margin-top:24px}
+.mx-archive-call{background:var(--house-2)}
+.mx-archive-call h2{max-width:16ch}
+.mx-archive-call p:not(.kicker){max-width:64ch;color:var(--mute)}
+.mx-archive-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:32px 0}
+.mx-archive-photos img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.mx-archive-photos figcaption{font-size:14px;padding-top:8px;color:var(--mute)}
+.mx-register-tools{margin-top:32px;margin-bottom:38px;border-bottom:1px solid var(--line);padding-bottom:24px}
+.mx-register-tools label{display:block;font-weight:600;margin-bottom:8px}
+.mx-register-tools>div{display:flex;gap:12px;align-items:center}
+.mx-register-tools input{flex:1;min-width:0;background:var(--house);border:1px solid var(--line);color:var(--ivory);border-radius:8px;min-height:50px;padding:12px 16px;font:inherit}
+.mx-register-tools input::placeholder{color:var(--mute)}
+.mx-register-tools p{margin-top:10px;color:var(--mute);font-size:14px}
+.mx-event-link{border:0;background:transparent;color:var(--ivory);font:inherit;text-align:left;padding:4px 0;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}
+.mx-event-link:hover,.mx-event-link:focus-visible{text-decoration-color:var(--teal);color:var(--teal)}
+.reg-group li small{display:block;font-size:11px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase;margin-top:4px}
+.mx-register-end{margin-top:52px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid var(--line);padding-top:30px}
+.mx-register-end p{max-width:60ch;color:var(--mute)}
+.mx-share{background:var(--house-3);padding-block:clamp(50px,7vw,100px)}
+.mx-share-inner{display:grid;grid-template-columns:2fr 1fr;align-items:center;gap:40px}
+.mx-share h2{font-size:clamp(38px,4.5vw,68px)}
+.mx-share-inner p:not(.kicker){max-width:55ch;color:var(--mute)}
+.mx-share-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mx-share-status{flex-basis:100%;font-size:14px;min-height:1.5em}
+@media(max-width:1000px){.mx-promise-inner,.mx-share-inner{grid-template-columns:1fr}}
+@media(max-width:620px){.hero h1{font-size:clamp(44px,10.5vw,65px)}.mx-principles{grid-template-columns:1fr}.mx-archive-photos{grid-template-columns:1fr}.mx-register-end{align-items:flex-start;flex-direction:column}.mx-register-tools>div{flex-wrap:wrap}.mx-register-tools input{width:100%;flex-basis:100%}.mx-share-actions .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero h1 span,.hero-lede,.hero .actions{animation:none!important}}

@@ -3,318 +3,844 @@
     "name": "Construction Conclave",
     "category": "Conferences",
     "place": "Dubai",
-    "image": "conclave"
+    "image": "conclave",
+    "id": "E051",
+    "kind": "Archive record"
   },
   {
     "name": "Driving Steel Conferences",
     "category": "Conferences",
-    "place": "Pattaya \u00b7 Abu Dhabi",
-    "image": "driving"
+    "place": "Pattaya · Abu Dhabi",
+    "image": "driving",
+    "id": "W002",
+    "kind": "Programme series"
   },
   {
     "name": "Steel Manufacturing Conference",
     "category": "Conferences",
     "place": "Hong Kong",
-    "image": null
+    "image": null,
+    "id": "E019",
+    "kind": "Archive record"
   },
   {
     "name": "Tata Steel HRM Conference",
     "category": "Conferences",
     "place": "Hong Kong",
-    "image": null
+    "image": null,
+    "id": "E018",
+    "kind": "Archive record"
   },
   {
-    "name": "Indian Institute of Metallurgy Exhibition & Convention",
+    "name": "National Metallurgists’ Day / annual technical meeting",
     "category": "Conferences",
-    "place": "Kolkata",
-    "image": "metallurgy"
+    "place": "JW Marriott, Kolkata",
+    "image": "metallurgy",
+    "id": "E017",
+    "kind": "Archive record",
+    "year": "2018"
   },
   {
     "name": "Tata BlueScope Lysaght Conference",
     "category": "Conferences",
     "place": "3 cities",
-    "image": null
+    "image": null,
+    "id": "E067",
+    "kind": "Programme series"
   },
   {
     "name": "Tata Tiscon ReadyBuild Conference",
     "category": "Conferences",
     "place": "",
-    "image": null
+    "image": null,
+    "id": "E068",
+    "kind": "Archive record"
   },
   {
-    "name": "Tata Tinplate \u2014 International Conference on Tinplate Packaging",
+    "name": "Tata Tinplate — International Conference on Tinplate Packaging",
     "category": "Conferences",
     "place": "",
-    "image": null
+    "image": null,
+    "id": "W008",
+    "kind": "Archive record"
   },
   {
     "name": "INSEAD Alumni Meet",
     "category": "Conferences",
     "place": "",
-    "image": null
+    "image": null,
+    "id": "E069",
+    "kind": "Archive record"
   },
   {
-    "name": "Samvaad Tribal Conclave",
+    "name": "Tribal music collaboration (Samvaad-related)",
     "category": "Conferences",
-    "place": "",
-    "image": null
+    "place": "Jamshedpur",
+    "image": null,
+    "id": "E004",
+    "kind": "Creative contribution",
+    "year": ""
   },
   {
     "name": "Tata Steel Kalinganagar Plant Launch",
     "category": "Launches",
-    "place": "India",
-    "image": "launch"
+    "place": "Kalinganagar, Odisha",
+    "image": "launch",
+    "id": "E016",
+    "kind": "Archive record",
+    "year": "2015"
   },
   {
     "name": "Tata BlueScope Plant Launch",
     "category": "Launches",
     "place": "",
-    "image": null
+    "image": null,
+    "id": "E062",
+    "kind": "Archive record"
   },
   {
     "name": "JCAPCPL Plant Launch",
     "category": "Launches",
     "place": "",
-    "image": null
+    "image": null,
+    "id": "E063",
+    "kind": "Archive record"
   },
   {
     "name": "Tata Steel Galvano Launch",
     "category": "Launches",
     "place": "6 cities",
-    "image": null
+    "image": null,
+    "id": "W014",
+    "kind": "Programme series"
   },
   {
     "name": "Tata Structura Launch",
     "category": "Launches",
     "place": "2 cities",
-    "image": null
+    "image": null,
+    "id": "E070",
+    "kind": "Programme series"
   },
   {
     "name": "Tata BlueScope Durashine Launch",
     "category": "Launches",
     "place": "9 cities",
-    "image": null
+    "image": null,
+    "id": "E071",
+    "kind": "Programme series"
   },
   {
     "name": "Lafarge Concreto Launch",
     "category": "Launches",
     "place": "4 cities",
-    "image": null
+    "image": null,
+    "id": "E072",
+    "kind": "Programme series"
   },
   {
     "name": "Tata Steel Aspire Launch",
     "category": "Launches",
     "place": "Jamshedpur",
-    "image": null
+    "image": null,
+    "id": "E073",
+    "kind": "Archive record"
   },
   {
     "name": "Tata Astrum Super Launch",
     "category": "Launches",
-    "place": "The Westin, Kolkata \u00b7 March 2019",
-    "image": "astrum-stage"
+    "place": "The Westin, Kolkata",
+    "image": "astrum-stage",
+    "id": "E052",
+    "kind": "Archive record",
+    "year": "2019"
   },
   {
     "name": "Tata Steelium Launch",
     "category": "Launches",
     "place": "Colombo",
-    "image": null
+    "image": null,
+    "id": "E035",
+    "kind": "Archive record"
   },
   {
     "name": "Shikhar Launch",
     "category": "Launches",
     "place": "",
-    "image": null
+    "image": null,
+    "id": "E074",
+    "kind": "Archive record"
   },
   {
     "name": "Tata Steelium 10th Anniversary",
     "category": "Celebrations",
     "place": "Vienna",
-    "image": "vienna"
+    "image": "vienna",
+    "id": "E053",
+    "kind": "Archive record"
   },
   {
     "name": "Tata Steel CRC West 25th Anniversary",
     "category": "Celebrations",
     "place": "",
-    "image": null
+    "image": null,
+    "id": "E037",
+    "kind": "Archive record"
   },
   {
     "name": "Tata Tubes 50 Years",
     "category": "Celebrations",
     "place": "Jamshedpur",
-    "image": null
+    "image": null,
+    "id": "E075",
+    "kind": "Archive record"
   },
   {
-    "name": "Tata Steel & L&T \u2014 Structural Symphony",
+    "name": "Tata Steel & L&T — Structural Symphony",
     "category": "Celebrations",
     "place": "",
-    "image": null
+    "image": null,
+    "id": "E038",
+    "kind": "Archive record"
   },
   {
     "name": "Tata Tiscon 1 Million Tonnes Celebration",
     "category": "Celebrations",
     "place": "",
-    "image": null
+    "image": null,
+    "id": "E076",
+    "kind": "Archive record"
   },
   {
     "name": "Tata Structura Anniversary Celebrations",
     "category": "Celebrations",
     "place": "",
-    "image": null
+    "image": null,
+    "id": "E077",
+    "kind": "Programme series"
   },
   {
     "name": "Tata Metaliks Celebrations",
     "category": "Celebrations",
     "place": "",
-    "image": null
+    "image": null,
+    "id": "E036",
+    "kind": "Archive record"
   },
   {
     "name": "Tata Tubes Parivaar Meet",
     "category": "Partner programmes",
-    "place": "ITC \u00b7 Manesar",
-    "image": null
+    "place": "ITC Grand Bharat, Manesar",
+    "image": null,
+    "id": "E022",
+    "kind": "Archive record",
+    "year": "2019"
   },
   {
     "name": "Tata Steel Tubes / Pipes Division Meets",
     "category": "Partner programmes",
-    "place": "Dubai \u00b7 Malaysia \u00b7 Kuala Lumpur \u00b7 Vietnam \u00b7 Cambodia \u00b7 Shanghai",
-    "image": null
+    "place": "Dubai · Malaysia · Kuala Lumpur · Vietnam · Cambodia · Shanghai",
+    "image": null,
+    "id": "W030",
+    "kind": "Programme series"
   },
   {
     "name": "Tata Tiscon Parivaar Meets",
     "category": "Partner programmes",
-    "place": "Beijing \u00b7 Bali \u00b7 Istanbul \u00b7 Moscow \u00b7 St. Petersburg \u00b7 Cape Town",
-    "image": "beijing-conference"
+    "place": "Beijing · Bali · Istanbul · Moscow · St. Petersburg · Cape Town",
+    "image": "beijing-conference",
+    "id": "W031",
+    "kind": "Programme series"
   },
   {
     "name": "Tata Steel Flat Products Meets",
     "category": "Partner programmes",
-    "place": "Mauritius \u00b7 Hong Kong \u00b7 Bali",
-    "image": null
+    "place": "Mauritius · Hong Kong · Bali",
+    "image": null,
+    "id": "W032",
+    "kind": "Programme series"
   },
   {
     "name": "Tata Steel TQM Meets",
     "category": "Partner programmes",
-    "place": "Bali \u00b7 Rome",
-    "image": null
+    "place": "Bali · Rome",
+    "image": null,
+    "id": "W033",
+    "kind": "Programme series"
   },
   {
     "name": "International partner meets",
     "category": "Partner programmes",
-    "place": "Langkawi \u00b7 Switzerland",
-    "image": null
+    "place": "Langkawi · Switzerland",
+    "image": null,
+    "id": "W034",
+    "kind": "Programme series"
   },
   {
     "name": "Tata Tiscon ReadyBuild Meet",
     "category": "Partner programmes",
     "place": "Singapore",
-    "image": null
+    "image": null,
+    "id": "E078",
+    "kind": "Archive record"
   },
   {
     "name": "Tata Agrico Meet",
     "category": "Partner programmes",
     "place": "Istanbul",
-    "image": null
+    "image": null,
+    "id": "E029",
+    "kind": "Archive record"
   },
   {
     "name": "BPRS Meets",
     "category": "Partner programmes",
-    "place": "Barcelona \u00b7 Madrid",
-    "image": "spain-performance"
+    "place": "Barcelona · Madrid",
+    "image": "spain-performance",
+    "id": "W037",
+    "kind": "Programme series"
   },
   {
     "name": "Tata Steel Engineering & Projects Meet",
     "category": "Partner programmes",
     "place": "Bangkok",
-    "image": null
+    "image": null,
+    "id": "E031",
+    "kind": "Archive record"
   },
   {
     "name": "Tata Steel Dealer Meets",
     "category": "Partner programmes",
     "place": "Multiple locations",
-    "image": null
+    "image": null,
+    "id": "E084",
+    "kind": "Programme series"
   },
   {
     "name": "Tata Tiscon Dealer Conferences",
     "category": "Partner programmes",
     "place": "",
-    "image": null
+    "image": null,
+    "id": "W040",
+    "kind": "Programme series"
   },
   {
     "name": "Regional Distributor Meets",
     "category": "Partner programmes",
     "place": "Across brands",
-    "image": null
+    "image": null,
+    "id": "E085",
+    "kind": "Programme series"
   },
   {
     "name": "Influencer Meets",
     "category": "Partner programmes",
     "place": "",
-    "image": null
+    "image": null,
+    "id": "E086",
+    "kind": "Programme series"
   },
   {
     "name": "Gopalpur Beach Festival",
     "category": "Festivals",
     "place": "",
-    "image": null
+    "image": null,
+    "id": "E064",
+    "kind": "Archive record"
   },
   {
     "name": "Kalinganagar Festival",
     "category": "Festivals",
     "place": "",
-    "image": null
+    "image": null,
+    "id": "W044",
+    "kind": "Programme series"
   },
   {
     "name": "Rajgir Mahotsav",
     "category": "Festivals",
     "place": "",
-    "image": null
+    "image": null,
+    "id": "E065",
+    "kind": "Archive record"
   },
   {
     "name": "West Bengal Tourism Festival",
     "category": "Festivals",
     "place": "",
-    "image": null
+    "image": null,
+    "id": "E066",
+    "kind": "Archive record"
   },
   {
     "name": "TBEM Excellence Awards Celebrations",
     "category": "Awards & engagement",
     "place": "Jamshedpur",
-    "image": null
+    "image": null,
+    "id": "E047",
+    "kind": "Archive record"
   },
   {
     "name": "Tata Building India Felicitation Ceremonies",
     "category": "Awards & engagement",
     "place": "",
-    "image": null
+    "image": null,
+    "id": "E049",
+    "kind": "Programme series"
   },
   {
     "name": "Long Products ABP Meet",
     "category": "Awards & engagement",
     "place": "Kolkata",
-    "image": null
+    "image": null,
+    "id": "E048",
+    "kind": "Archive record"
   },
   {
     "name": "ABP Meets",
     "category": "Awards & engagement",
     "place": "Across brands",
-    "image": null
+    "image": null,
+    "id": "E087",
+    "kind": "Programme series"
   },
   {
     "name": "MD Dinners",
     "category": "Awards & engagement",
-    "place": "Jamshedpur \u00b7 Multiple years",
-    "image": null
+    "place": "Jamshedpur · Multiple years",
+    "image": null,
+    "id": "E088",
+    "kind": "Programme series"
   },
   {
     "name": "Senior Leadership Meet",
     "category": "Awards & engagement",
     "place": "Kolkata",
-    "image": null
+    "image": null,
+    "id": "E089",
+    "kind": "Archive record"
   },
   {
-    "name": "Musical Talent Hunt with Vivanta Kolkata",
+    "name": "Musical Talent Hunt with Vivanta",
     "category": "Awards & engagement",
-    "place": "Kolkata \u00b7 7 February 2025",
-    "image": null
+    "place": "Kolkata",
+    "image": null,
+    "id": "E090",
+    "kind": "Archive record",
+    "year": "2025"
+  },
+  {
+    "id": "E001",
+    "name": "FAMD Conference",
+    "category": "Conferences",
+    "place": "Bali",
+    "year": "2017",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E002",
+    "name": "Inspire Night",
+    "category": "Awards & engagement",
+    "place": "India",
+    "year": "2017",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E003",
+    "name": "Exceed Conference",
+    "category": "Conferences",
+    "place": "Taj Bengal, Kolkata",
+    "year": "2022",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E005",
+    "name": "Retro Night",
+    "category": "Celebrations",
+    "place": "Taj Bengal, Kolkata",
+    "year": "2017",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E006",
+    "name": "A Masquerade Ball",
+    "category": "Celebrations",
+    "place": "Hyatt, Kolkata",
+    "year": "2017",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E007",
+    "name": "The Magic of Arabia",
+    "category": "Culture & entertainment",
+    "place": "JW Marriott",
+    "year": "",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E010",
+    "name": "CEDEP Meet",
+    "category": "Conferences",
+    "place": "",
+    "year": "",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E011",
+    "name": "Essel Mining Conference",
+    "category": "Conferences",
+    "place": "",
+    "year": "",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E012",
+    "name": "Skipper Pipes dealer programmes",
+    "category": "Partner programmes",
+    "place": "",
+    "year": "",
+    "image": null,
+    "kind": "Programme series"
+  },
+  {
+    "id": "E013",
+    "name": "Tata Stryder dealer programmes",
+    "category": "Partner programmes",
+    "place": "",
+    "year": "",
+    "image": null,
+    "kind": "Programme series"
+  },
+  {
+    "id": "E020",
+    "name": "Driving Steel, Pattaya edition",
+    "category": "Conferences",
+    "place": "Pattaya",
+    "year": "2014",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E021",
+    "name": "Driving Steel, Abu Dhabi edition",
+    "category": "Conferences",
+    "place": "Abu Dhabi",
+    "year": "",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E023",
+    "name": "Tubes Parivaar, Vietnam and Cambodia",
+    "category": "Partner programmes",
+    "place": "Vietnam and Cambodia",
+    "year": "2017",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E024",
+    "name": "Tata Pipes, Shanghai Adventure",
+    "category": "Partner programmes",
+    "place": "Shanghai",
+    "year": "",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E025",
+    "name": "Tata Pipes Parivaar, Dubai",
+    "category": "Partner programmes",
+    "place": "Dubai",
+    "year": "",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E026",
+    "name": "Cape Town Captains’ Conclave",
+    "category": "Partner programmes",
+    "place": "Cape Town",
+    "year": "2012",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E027",
+    "name": "Tzars in Russia / Parivaar meet",
+    "category": "Partner programmes",
+    "place": "Russia / St Petersburg",
+    "year": "2013",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E028",
+    "name": "Flat Products Parivaar, Barcelona",
+    "category": "Partner programmes",
+    "place": "Barcelona",
+    "year": "2013",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E030",
+    "name": "TQM conference and celebration",
+    "category": "Conferences",
+    "place": "Rome",
+    "year": "",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E032",
+    "name": "Flat Products Parivaar, Hong Kong",
+    "category": "Partner programmes",
+    "place": "Hong Kong",
+    "year": "",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E033",
+    "name": "Tata Tiscon, Beijing",
+    "category": "Partner programmes",
+    "place": "Beijing",
+    "year": "",
+    "image": "beijing-conference",
+    "kind": "Named edition"
+  },
+  {
+    "id": "E034",
+    "name": "Tata Tiscon, Bali edition",
+    "category": "Partner programmes",
+    "place": "Bali",
+    "year": "2011",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E039",
+    "name": "Annual dinner, Keenan Stadium",
+    "category": "Celebrations",
+    "place": "Jamshedpur",
+    "year": "2015",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E040",
+    "name": "Sonu Nigam, live performance",
+    "category": "Culture & entertainment",
+    "place": "Taj Mahal Palace",
+    "year": "",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E041",
+    "name": "Salim–Sulaiman, live performance",
+    "category": "Culture & entertainment",
+    "place": "Jamshedpur",
+    "year": "",
+    "image": "salim-sulaiman-live",
+    "kind": "Named edition"
+  },
+  {
+    "id": "E044",
+    "name": "Kalinganagar Festival",
+    "category": "Festivals",
+    "place": "Kalinganagar",
+    "year": "2024",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E045",
+    "name": "Langkawi conference",
+    "category": "Conferences",
+    "place": "Langkawi",
+    "year": "2010",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E050",
+    "name": "Tata Tiscon West Bengal dealer meet",
+    "category": "Partner programmes",
+    "place": "West Bengal",
+    "year": "2015",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E054",
+    "name": "Flat Products Parivaar, Istanbul",
+    "category": "Partner programmes",
+    "place": "Istanbul",
+    "year": "2011",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E055",
+    "name": "Cannovation",
+    "category": "Conferences",
+    "place": "",
+    "year": "2009",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E056",
+    "name": "Cannovation – fourth international seminar",
+    "category": "Conferences",
+    "place": "",
+    "year": "",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E057",
+    "name": "Cannovation – third international seminar",
+    "category": "Conferences",
+    "place": "",
+    "year": "",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E058",
+    "name": "Tata Galvano launch, Mumbai",
+    "category": "Launches",
+    "place": "Mumbai",
+    "year": "",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E059",
+    "name": "Tata Galvano launch, Chennai",
+    "category": "Launches",
+    "place": "Chennai",
+    "year": "",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E060",
+    "name": "Tata Galvano launch, Kolkata",
+    "category": "Launches",
+    "place": "Kolkata",
+    "year": "",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E079",
+    "name": "Tata Steel Flat Products meet, Mauritius",
+    "category": "Partner programmes",
+    "place": "Mauritius",
+    "year": "",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E080",
+    "name": "Tata Steel Flat Products meet, Bali",
+    "category": "Partner programmes",
+    "place": "Bali",
+    "year": "",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E081",
+    "name": "Tata Steel TQM meet, Bali",
+    "category": "Conferences",
+    "place": "Bali",
+    "year": "",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E082",
+    "name": "Tata Pipes / Tubes meet, Malaysia",
+    "category": "Partner programmes",
+    "place": "Malaysia / Kuala Lumpur",
+    "year": "",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E083",
+    "name": "BPRS meet, Madrid",
+    "category": "Partner programmes",
+    "place": "Madrid",
+    "year": "",
+    "image": null,
+    "kind": "Named edition"
+  },
+  {
+    "id": "E091",
+    "name": "Stryder bicycle launch, ground promotion",
+    "category": "Activations & outreach",
+    "place": "",
+    "year": "",
+    "image": null,
+    "kind": "Activation contribution"
+  },
+  {
+    "id": "E092",
+    "name": "Keventer / Disney activation, Urbana",
+    "category": "Activations & outreach",
+    "place": "Urbana",
+    "year": "",
+    "image": null,
+    "kind": "Activation contribution"
+  },
+  {
+    "id": "E093",
+    "name": "Keventer product activation, Spencer’s South City",
+    "category": "Activations & outreach",
+    "place": "Kolkata",
+    "year": "",
+    "image": null,
+    "kind": "Activation contribution"
+  },
+  {
+    "id": "E095",
+    "name": "Shaktee Star Parivaar general health camp",
+    "category": "Activations & outreach",
+    "place": "",
+    "year": "",
+    "image": null,
+    "kind": "Community outreach"
+  },
+  {
+    "id": "E096",
+    "name": "Shaktee Star Parivaar eye check-up camp",
+    "category": "Activations & outreach",
+    "place": "",
+    "year": "",
+    "image": null,
+    "kind": "Community outreach"
+  },
+  {
+    "id": "E097",
+    "name": "Shaktee Star Parivaar disability camp",
+    "category": "Activations & outreach",
+    "place": "",
+    "year": "",
+    "image": null,
+    "kind": "Community outreach"
   }
 ]

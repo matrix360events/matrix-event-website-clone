@@ -134,20 +134,37 @@
     });
   }
 
-  /* Work: filters apply to stories and the register */
-  const filterButtons = $$('.filters button');
+  /* Work: category controls both stories and the archive; search narrows archive records only. */
+  const filterButtons = $$('.filters button[data-filter]');
   if (filterButtons.length) {
     const storiesEls = $$('.wstory'), groups = $$('.reg-group'), countEl = $('#filter-count'), empty = $('#stories-empty');
-    const apply = kind => {
-      filterButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === kind)));
+    const search = $('#archive-search'), archiveCount = $('#archive-count'), archiveEmpty = $('#archive-empty');
+    let active = 'all';
+    const render = () => {
+      const q = (search?.value || '').trim().toLocaleLowerCase();
+      filterButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === active)));
       let s = 0, r = 0;
-      storiesEls.forEach(el => { const on = kind === 'all' || el.dataset.kind === kind; el.hidden = !on; if (on) s++; });
-      groups.forEach(g => { const on = kind === 'all' || g.dataset.kind === kind; g.hidden = !on; if (on) r += $$('li', g).length; });
+      storiesEls.forEach(el => { const on = active === 'all' || el.dataset.kind === active; el.hidden = !on; if (on) s++; });
+      groups.forEach(g => {
+        const categoryMatches = active === 'all' || g.dataset.kind === active;
+        let visible = 0;
+        $$('li', g).forEach(li => {
+          const matches = categoryMatches && (!q || li.textContent.toLocaleLowerCase().includes(q));
+          li.hidden = !matches; if (matches) visible++;
+        });
+        g.hidden = visible === 0;
+        const count = $('[data-group-count]', g); if (count) count.textContent = String(visible);
+        r += visible;
+      });
       if (empty) empty.hidden = s > 0;
-      countEl.textContent = `Showing ${s} ${s === 1 ? 'story' : 'stories'} and ${r} occasions from the register.`;
+      if (archiveEmpty) archiveEmpty.hidden = r > 0;
+      if (countEl) countEl.textContent = 'Showing ' + s + (s === 1 ? ' story' : ' stories') + ' and ' + r + ' archive entries.';
+      if (archiveCount) archiveCount.textContent = r + ' matching archive entries and programme series';
     };
-    filterButtons.forEach(b => b.addEventListener('click', () => apply(b.dataset.filter)));
-    apply('all');
+    filterButtons.forEach(b => b.addEventListener('click', () => { active = b.dataset.filter; render(); }));
+    search?.addEventListener('input', render);
+    $('#archive-clear')?.addEventListener('click', () => { search.value = ''; render(); search.focus(); });
+    render();
   }
 
   /* Talent: build your evening */
@@ -255,6 +272,9 @@
   /* Any "plan this" button preselects the occasion in the brief */
   $$('[data-occasion]').forEach(b => b.addEventListener('click', () => {
     const chip = $(`#brief [name=event][value="${b.dataset.occasion}"]`); if (chip) chip.checked = true;
+    const reference = b.dataset.reference;
+    const brief = $('#brief-text');
+    if (reference && brief && !brief.value.trim()) brief.value = 'I would like to discuss an event inspired by ' + reference + '.\nOur objective: ';
     $('#plan').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   }));
 
@@ -341,5 +361,10 @@
     });
   }
 
+  $('[data-copy-site]').forEach(b => b.addEventListener('click', async () => {
+    const status = $('.mx-share-status', b.closest('.mx-share'));
+    try { await navigator.clipboard.writeText('https://matrix360events.com/'); status.textContent = 'Website link copied.'; }
+    catch { status.textContent = 'Share this address: https://matrix360events.com/'; }
+  }));
   const year = $('#year'); if (year) year.textContent = new Date().getFullYear();
 }
