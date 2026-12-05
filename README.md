@@ -41,3 +41,5 @@ See `SOURCE_PROVENANCE.md` and `source-manifest.csv`. This is a sanitized source
 ## Vercel, Supabase and Render (migration branch)
 
 This branch adds hosting on Vercel with Supabase storage and sign-in, plus an optional Render setup, without changing the website pages or the API logic. See `docs/MIGRATION.md` for what changed, setup steps and the cutover checklist, and `CLAUDE.md` for working rules. The ChatGPT Sites build above still works until the old site is retired.
+
+Deployment configured for Vercel using the build:vercel script.
