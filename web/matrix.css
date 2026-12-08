@@ -575,11 +575,29 @@ h1,.type-panel span{font-variation-settings:"opsz" 12}
 .dlg-bar h2{font-variation-settings:"opsz" 6}
 @media (max-width:650px){.hero-eyebrow{font-size:12px}}
 /* P2 planning form: calendar date with tentative / not decided yet, and budget ranges */
-.fields .when{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fields .when{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;min-width:0}
 .fields .when legend{font-size:15px;font-weight:600;margin-bottom:7px}
-.when-pick{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
-.when-pick input[type=date]{flex:1 1 180px;width:auto}
-.fields label.tick{flex-direction:row;align-items:center;gap:10px;min-height:32px;font-weight:400}
-.fields label.tick input{width:20px;min-height:20px;height:20px;margin:0;flex:none;accent-color:var(--ink)}
-.when input[type=date]:disabled{opacity:.45}
-.fields label.tick:has(input:disabled){opacity:.5}
+/* Form-controls correction: the date on its own row, "tentative" beneath it, an OR rule, then "Not decided yet"
+   as a separate choice. States are exclusive; the selected one takes the studio's restrained teal accent. */
+/* The page declares color-scheme:dark, which drew these native controls dark on the light form: an unticked box looked
+   filled and the calendar icon was white on white. The date section uses the light scheme it sits on. */
+.when{color-scheme:light}
+.when-date{display:grid;gap:10px;justify-items:start}
+.when-date input[type=date]{width:100%}
+.fields .when label.when-tentative,.fields .when label.when-undecided{flex-direction:row;font-weight:400;cursor:pointer}
+.fields .when label.when-tentative{align-items:center;gap:10px;min-height:32px;font-size:15px;color:var(--ink)}
+.when input[type=checkbox]{width:20px;height:20px;min-height:20px;margin:0;padding:0;flex:none;accent-color:#0c727e;cursor:pointer}
+.when-back{font-size:15px;font-weight:600;color:#0c727e;min-height:32px}
+.when-or{display:flex;align-items:center;gap:12px;margin:8px 0;color:var(--ink-mute);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.when-or::before,.when-or::after{content:"";flex:1;height:1px;background:rgba(14,12,36,.16)}
+.fields .when label.when-undecided{align-items:flex-start;gap:12px;padding:14px 16px;border:1px solid rgba(14,12,36,.3);border-radius:6px;background:#fff;transition:border-color .2s,background .2s,box-shadow .2s}
+.fields .when label.when-undecided:hover{border-color:rgba(14,12,36,.5)}
+.when-undecided input{margin-top:2px}
+.when-undecided-text{display:grid;gap:3px}
+.when-undecided-title{font-size:16px;font-weight:600;color:var(--ink)}
+.when-undecided-note{font-size:14px;line-height:1.45;color:var(--ink-mute)}
+.when[data-state=date] .when-date input[type=date],.when[data-state=tentative] .when-date input[type=date]{border-color:#0c727e;box-shadow:inset 3px 0 0 #0c727e}
+.fields .when[data-state=undecided] label.when-undecided{border-color:#0c727e;background:#eaf5f6;box-shadow:inset 3px 0 0 #0c727e}
+.when input[type=date]:disabled{opacity:.45;cursor:not-allowed}
+.fields .when label.when-tentative:has(input:disabled){opacity:.45;cursor:not-allowed}
+.when input:focus-visible{outline:3px solid #0c727e;outline-offset:2px}

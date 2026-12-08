@@ -416,22 +416,31 @@
     }
     let leadId = null;
     const say = (msg, state) => { status.textContent = msg; status.dataset.state = state || ''; };
-    /* P2: the calendar, "Tentative" and "Not decided yet" write one readable value into the existing `date` field,
-       so the API and stored records keep the same shape. */
+    /* Form controls: the calendar, "This date is tentative" and "Not decided yet" write one readable value into the
+       existing hidden `date` field, so the API and stored records keep the same shape. The states are exclusive:
+       a confirmed date, a tentative date, or not decided (which disables the calendar and clears "tentative"). */
     const dateIn = $('#brief-date', form), tentative = $('#brief-date-tentative', form), undecided = $('#brief-date-undecided', form), dateOut = form.elements.date;
-    if (dateIn && tentative && undecided && dateOut) {
+    const whenSet = dateIn && dateIn.closest('.when'), back = whenSet && $('.when-back', whenSet);
+    if (dateIn && tentative && undecided && dateOut && whenSet) {
       const now = new Date(), pad = n => String(n).padStart(2, '0');
       dateIn.min = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
       const syncDate = () => {
-        const off = undecided.checked;
-        dateIn.disabled = off; tentative.disabled = off;
-        if (off) { dateOut.value = 'Not decided yet'; return; }
-        if (!dateIn.value) { dateOut.value = ''; return; }
-        const [y, m, d] = dateIn.value.split('-').map(Number);
-        dateOut.value = new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + (tentative.checked ? ' (tentative)' : '');
+        const off = undecided.checked, has = Boolean(dateIn.value);
+        if (off || !has) tentative.checked = false;  // "tentative" only qualifies a chosen date
+        dateIn.disabled = off; tentative.disabled = off || !has;
+        if (back) back.hidden = !off;
+        let state = 'empty', value = '';
+        if (off) { state = 'undecided'; value = 'Not decided yet'; }
+        else if (has) {
+          const [y, m, d] = dateIn.value.split('-').map(Number);
+          value = new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+          if (tentative.checked) { state = 'tentative'; value += ' (tentative)'; } else state = 'date';
+        }
+        dateOut.value = value; whenSet.dataset.state = state;
       };
       [dateIn, tentative, undecided].forEach(el => el.addEventListener('change', syncDate));
       dateIn.addEventListener('input', syncDate);
+      if (back) back.addEventListener('click', () => { undecided.checked = false; syncDate(); dateIn.focus(); });
       syncDate();
     }
     const waText = v => encodeURIComponent(

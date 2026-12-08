@@ -13,8 +13,8 @@
 <link rel="icon" href="assets/logo-light.png" type="image/png">
 <link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="matrix.css?v=ux2-20261208">
-<link rel="stylesheet" href="studio.css?v=ux2-20261208"></head>
+<link rel="stylesheet" href="matrix.css?v=ux3-20261208">
+<link rel="stylesheet" href="studio.css?v=ux3-20261208"></head>
 <body data-page="work">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top inner" id="top">
@@ -62,7 +62,7 @@
         <div id="specialist-fields" class="fields specialist-fields" hidden><label>Talent or support required<select name="Specialism"><option>Singer or live band</option><option>Conference speaker</option><option>MC or moderator</option><option>Stand-up comedian</option><option>Dance troupe</option><option>Specialist act</option></select></label><label>Preferred name, style or topic<input name="Preference" maxlength="200" placeholder="Open to recommendations is fine"></label><label>Audience and language<input name="Audience and language" maxlength="200" placeholder="Who is attending? Preferred language?"></label><label>Session or performance duration<input name="Duration" maxlength="100" placeholder="e.g. 45 minutes, or please advise"></label></div><div id="destination-fields" class="fields specialist-fields" hidden><label>Hotel rooms needed<input name="Rooms" maxlength="100" placeholder="Approximate rooms and nights"></label><label>Departure cities and travel needs<input name="Travel" maxlength="200" placeholder="Flights, transfers, accompanying families"></label></div><p id="brief-context" class="brief-context" hidden></p><div class="fields">
           <label>Guests<select name="guests"><option value="">Not sure yet</option><option>Under 150</option><option>150–500</option><option>500–1,000</option><option>More than 1,000</option></select></label>
           <label>City or destination<input name="city" maxlength="200" placeholder="Kolkata, Dubai, open to ideas"></label>
-          <fieldset class="when"><legend>When</legend><input type="hidden" name="date" value=""><div class="when-pick"><input type="date" id="brief-date" aria-label="Preferred event date"><label class="tick"><input type="checkbox" id="brief-date-tentative"> Tentative</label></div><label class="tick"><input type="checkbox" id="brief-date-undecided"> Not decided yet</label></fieldset>
+          <fieldset class="when" data-state="empty"><legend>When</legend><input type="hidden" name="date" value=""><div class="when-date"><input type="date" id="brief-date" aria-label="Preferred event date"><label class="when-tentative"><input type="checkbox" id="brief-date-tentative"> This date is tentative</label><button type="button" class="link when-back" hidden>Choose a date instead</button></div><p class="when-or"><span>or</span></p><label class="when-undecided"><input type="checkbox" id="brief-date-undecided"><span class="when-undecided-text"><span class="when-undecided-title">Not decided yet</span> <span class="when-undecided-note">I am still exploring possible dates.</span></span></label></fieldset>
           <label>Indicative budget<select name="budget"><option value="">Select a range</option><option>Below ₹5 lakhs</option><option>₹5–10 lakhs</option><option>₹10–25 lakhs</option><option>₹25–50 lakhs</option><option>₹50 lakhs–₹1 crore</option><option>Above ₹1 crore</option><option>Please advise</option></select></label>
           <label class="wide">What must this event achieve?<textarea name="brief" id="brief-text" rows="4" maxlength="2500" required placeholder="The audience, the purpose and what people should feel or take away"></textarea></label>
           <label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
@@ -113,6 +113,6 @@
   </div>
 </dialog>
 
-<script src="matrix.js?v=ux2-20261208"></script><script src="studio.js"></script>
+<script src="matrix.js?v=ux3-20261208"></script><script src="studio.js"></script>
 </body>
 </html>
