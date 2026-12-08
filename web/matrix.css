@@ -1,12 +1,15 @@
 /* VOICE: a show-caller's confidence; short lines, plain verbs, no hype.
    IDEA: the page behaves like a live show: house lights down, a running order called cue by cue, house lights up for the conversation.
    PICTURE: Matrix's own footage and stage photography, lit like a stage: one image "lit" at a time.
-   COLOUR and TYPE: stage-gel indigo house, Matrix teal and a magenta gel; Bodoni Moda (playbill) with Archivo (working type).
+   COLOUR and TYPE: stage-gel indigo house, Matrix teal and a magenta gel; Fraunces (a contemporary editorial serif) with Instrument Sans (working type).
    LAYOUT: full-bleed reel, a typographic record, a relightable occasions stage, a sticky cue sheet, editorial stories, a credits wall, a light brief form. */
 
-@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda-latin-opsz-normal.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda-latin-opsz-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
-@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-opsz-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-opsz-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-rupee-opsz-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-latin-wdth-normal.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Instrument Sans has no rupee sign; a one-glyph cut of Inter Tight supplies it so budget ranges match the text around them. */
+@font-face{font-family:"Instrument Sans";src:url(fonts/sans-rupee-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+20B9}
 
 :root{
   color-scheme:dark;
@@ -14,18 +17,19 @@
   --teal:#2EC6D3; --teal-deep:#0C7F8C; --rose:#FF4D8D;
   --ivory:#F3F0FA; --mute:#A9A6C8; --line:rgba(243,240,250,.16);
   --light:#F2F1F7; --ink:#0E0C24; --ink-mute:#4C4870;
-  --serif:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;
-  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
   --pad:max(5vw,20px); --max:1320px;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--house);color:var(--ivory);font:400 17px/1.6 var(--sans);font-stretch:96%;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--house);color:var(--ivory);font:400 17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,h3,p,blockquote,ul,ol,figure{margin:0}
+button{font-family:inherit}
 ul,ol{padding:0;list-style:none}
-.display{font-family:var(--serif);font-weight:500;font-optical-sizing:auto;letter-spacing:-.01em;text-wrap:balance}
+.display{font-family:var(--serif);font-weight:400;font-optical-sizing:auto;letter-spacing:-.01em;text-wrap:balance}
 .skip{position:fixed;left:12px;top:-60px;z-index:60;background:var(--ivory);color:var(--ink);padding:10px 14px}
 .skip:focus{top:12px}
 :focus-visible{outline:3px solid var(--teal);outline-offset:4px}
@@ -61,7 +65,7 @@ ul,ol{padding:0;list-style:none}
 /* UX-01: the one place the hero headline is sized (homepage and Talent). Phones size it to the longest
    line, so "Peace of mind." holds one line and "Extraordinary" never clips; short landscape screens size
    it to the height so the first call to action stays in view. */
-.hero h1{font-size:clamp(60px,9vw,142px);line-height:.92;letter-spacing:-.025em;max-width:15.5ch}
+.hero h1{font-size:clamp(60px,9vw,142px);line-height:.92;letter-spacing:-.012em;max-width:15.5ch}
 @media (max-width:650px){
   .hero{min-height:max(560px,100vh);min-height:max(560px,100svh)}
   .hero h1{font-size:clamp(40px,calc((100vw - 2 * var(--pad)) / 6.6),64px)}
@@ -107,7 +111,7 @@ ul,ol{padding:0;list-style:none}
 .create-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);align-items:start}
 .occasions li{border-top:1px solid var(--line)}
 .occasions li:last-child{border-bottom:1px solid var(--line)}
-.occasions button{display:block;width:100%;padding:20px 0;background:none;border:0;color:var(--mute);text-align:left;font:500 clamp(26px,2.5vw,38px)/1.12 var(--serif);cursor:pointer;transition:color .25s}
+.occasions button{display:block;width:100%;padding:20px 0;background:none;border:0;color:var(--mute);text-align:left;font:400 clamp(26px,2.5vw,38px)/1.12 var(--serif);cursor:pointer;transition:color .25s}
 .occasions button:hover,.occasions li.on button{color:var(--ivory)}
 .occasions li.on button{font-style:italic}
 .oc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
@@ -129,7 +133,7 @@ ul,ol{padding:0;list-style:none}
 .cue:last-child{min-height:50vh}
 .qn{grid-row:1/4;font:500 15px/1.9 var(--sans);font-stretch:85%;letter-spacing:.02em}
 .state{grid-column:2;justify-self:start;margin-bottom:12px;padding:5px 10px;border:1px solid var(--line);border-radius:3px;font:600 13px/1 var(--sans);font-stretch:85%;transition:background .3s,color .3s,border-color .3s}
-.cue h3{grid-column:2;font:500 clamp(30px,3vw,46px)/1.05 var(--serif)}
+.cue h3{grid-column:2;font:400 clamp(30px,3vw,46px)/1.05 var(--serif)}
 .cue p{grid-column:2;margin-top:14px;max-width:38ch}
 .cue.go{color:var(--ivory)}
 .cue.go .state{background:var(--rose);border-color:var(--rose);color:#fff}
@@ -154,7 +158,7 @@ ul,ol{padding:0;list-style:none}
 .story h3{font-size:clamp(30px,2.8vw,42px);line-height:1.08;margin:10px 0 14px}
 .story-text>p:not(.where){color:#D9D6EC;max-width:44ch}
 blockquote{margin-top:22px;padding-left:20px;border-left:2px solid var(--rose)}
-blockquote p{font:italic 500 clamp(20px,1.6vw,24px)/1.4 var(--serif);color:var(--ivory)}
+blockquote p{font:italic 400 clamp(20px,1.6vw,24px)/1.4 var(--serif);color:var(--ivory)}
 blockquote footer{margin-top:10px;font-size:14px;color:var(--mute)}
 .voices{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px;padding-top:clamp(36px,4vw,56px);border-top:1px solid var(--line)}
 .voices blockquote{margin:0}
@@ -163,7 +167,7 @@ blockquote footer{margin-top:10px;font-size:14px;color:var(--mute)}
 /* talent */
 .talent{background:var(--house)}
 .credits{padding:clamp(32px,4vw,56px) 0;border-block:1px solid var(--line)}
-.credits>p:first-child{font:500 clamp(24px,2.9vw,44px)/1.3 var(--serif);text-align:center;text-wrap:balance}
+.credits>p:first-child{font:400 clamp(24px,2.9vw,44px)/1.3 var(--serif);text-align:center;text-wrap:balance}
 .credits span,.credits i{display:inline;white-space:nowrap;margin:0 .32em}
 .credits i{color:#CFCBEA}
 .credits-key{margin-top:28px;text-align:center;font-size:14px;color:var(--mute)}
@@ -174,7 +178,7 @@ blockquote footer{margin-top:10px;font-size:14px;color:var(--mute)}
 .play{position:absolute;left:24px;top:24px;width:60px;height:60px;border-radius:50%;background:var(--teal);box-shadow:0 8px 30px rgba(0,0,0,.35)}
 .play::after{content:"";position:absolute;left:24px;top:19px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent var(--ink)}
 .film-cap{display:flex;flex-direction:column;gap:2px;padding:18px 24px 22px}
-.film-cap strong{font:500 24px/1.2 var(--serif)}
+.film-cap strong{font:400 24px/1.2 var(--serif)}
 .film-cap span{font-size:14px;color:var(--mute)}
 
 /* brief: house lights up */
@@ -222,7 +226,7 @@ form .btn{justify-self:start;min-width:200px}
 dialog{width:min(980px,94vw);max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:6px;background:var(--house-2);color:var(--ivory);overflow:auto}
 dialog::backdrop{background:rgba(6,5,18,.82);backdrop-filter:blur(4px)}
 .dlg-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 20px;background:var(--house-2)}
-.dlg-bar h2{font:500 22px/1.2 var(--serif)}
+.dlg-bar h2{font:400 22px/1.2 var(--serif)}
 .close{min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ivory);font:500 14px/1 var(--sans);cursor:pointer}
 #film-video{width:100%;aspect-ratio:16/9;background:#000}
 #privacy-dialog{width:min(640px,94vw)}
@@ -284,10 +288,10 @@ dialog::backdrop{background:rgba(6,5,18,.82);backdrop-filter:blur(4px)}
 /* page hero */
 .page-hero{background:var(--house);padding-top:calc(84px + clamp(56px,8vw,120px))}
 .ph-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 80px;align-items:end}
-.page-hero h1{font-size:clamp(52px,7.6vw,124px);line-height:.95;letter-spacing:-.025em}
+.page-hero h1{font-size:clamp(52px,7.6vw,124px);line-height:.95;letter-spacing:-.012em}
 .ph-lede{margin-top:28px;max-width:48ch;font-size:clamp(17px,1.35vw,20px);color:#E4E1F2}
 .programme{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.programme a{padding:12px 0;border-bottom:1px solid var(--line);font:italic 500 clamp(20px,1.7vw,26px)/1.25 var(--serif);text-decoration:none;color:var(--mute);transition:color .2s}
+.programme a{padding:12px 0;border-bottom:1px solid var(--line);font:italic 400 clamp(20px,1.7vw,26px)/1.25 var(--serif);text-decoration:none;color:var(--mute);transition:color .2s}
 .programme a:hover,.programme a:focus-visible{color:var(--ivory)}
 
 /* chapters */
@@ -328,7 +332,7 @@ dialog::backdrop{background:rgba(6,5,18,.82);backdrop-filter:blur(4px)}
 .types-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 28px}
 .type img,.type-panel{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
 .type-panel{display:grid;place-items:center;background:var(--rose)}
-.type-panel span{font:italic 500 clamp(80px,9vw,150px)/1 var(--serif);color:var(--house)}
+.type-panel span{font:italic 400 clamp(80px,9vw,150px)/1 var(--serif);color:var(--house)}
 .type h3{font-size:clamp(26px,2.2vw,32px);margin:20px 0 8px}
 .type p{color:var(--mute);max-width:38ch}
 
@@ -348,9 +352,9 @@ dialog::backdrop{background:rgba(6,5,18,.82);backdrop-filter:blur(4px)}
 .ev-sheet-head p{margin-top:8px;color:var(--mute);font-size:15px;min-height:1.6em}
 .ev-list{margin-top:20px;border-top:1px solid var(--line)}
 .ev-list li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:4px 18px;padding:16px 0;border-bottom:1px solid var(--line)}
-.ev-time{grid-row:1/4;font:500 22px/1.2 var(--serif);color:var(--rose)}
+.ev-time{grid-row:1/4;font:400 22px/1.2 var(--serif);color:var(--rose)}
 .ev-slot{font-size:14px;color:var(--mute)}
-.ev-act{font:500 clamp(20px,1.8vw,25px)/1.25 var(--serif)}
+.ev-act{font:400 clamp(20px,1.8vw,25px)/1.25 var(--serif)}
 .ev-eg{font-size:15px;color:#CFCBEA}
 .ev-swap{margin-top:8px;min-height:40px;padding:6px 10px;max-width:100%;background:var(--house-2);color:var(--ivory);border:1px solid var(--line);border-radius:6px;font-size:15px}
 .ev-foot{display:grid;gap:12px;margin-top:24px}
@@ -367,7 +371,7 @@ dialog::backdrop{background:rgba(6,5,18,.82);backdrop-filter:blur(4px)}
 .steps{background:var(--house)}
 .step-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;counter-reset:step}
 .step-list li{counter-increment:step;padding-top:20px;border-top:1px solid var(--line)}
-.step-list li::before{content:counter(step);display:block;font:500 54px/1 var(--serif);color:var(--teal);margin-bottom:18px}
+.step-list li::before{content:counter(step);display:block;font:400 54px/1 var(--serif);color:var(--teal);margin-bottom:18px}
 .step-list h3{font:600 19px/1.3 var(--sans);margin-bottom:10px}
 .step-list p{color:var(--mute);font-size:16px}
 
@@ -376,14 +380,14 @@ dialog::backdrop{background:rgba(6,5,18,.82);backdrop-filter:blur(4px)}
 .rig{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,3vw,48px);margin-top:clamp(40px,5vw,72px);align-items:center}
 .rig-controls{display:grid;gap:10px}
 .rig-controls button{display:grid;gap:4px;padding:18px 20px;text-align:left;background:transparent;border:1px solid var(--line);border-radius:6px;color:var(--mute);cursor:pointer;font:400 15px/1.45 var(--sans);transition:background .25s,color .25s,border-color .25s}
-.rig-controls b{font:500 24px/1.2 var(--serif);color:var(--ivory)}
+.rig-controls b{font:400 24px/1.2 var(--serif);color:var(--ivory)}
 .rig-controls button[aria-pressed=true]{background:var(--house-3);border-color:var(--teal);color:#E4E1F2}
 .rig-controls button[aria-pressed=true] b{color:var(--teal)}
 #rig{display:block;width:100%;height:auto;background:#0A0920;border-radius:6px;color:rgba(243,240,250,.6)}
 #rig g,#rig rect,#rig polygon{transition:opacity .8s ease,fill .8s ease}
 #rig text{fill:var(--ivory);font:500 15px var(--sans)}
 #rig text.small{font-size:13px;fill:var(--mute)}
-#rig .led-text{font:500 34px var(--serif);fill:var(--ivory)}
+#rig .led-text{font:400 34px var(--serif);fill:var(--ivory)}
 #rig .dim,#rig .dim-end,#rig .sight{fill:none;stroke:var(--teal);stroke-width:1.2}
 #rig .sight{stroke-dasharray:5 6}
 #rig .screens rect,#rig .screens polygon{fill:none;stroke:currentColor;stroke-width:1.4}
@@ -433,13 +437,13 @@ dialog::backdrop{background:rgba(6,5,18,.82);backdrop-filter:blur(4px)}
 .ws-text h2,.ws-text h3{font-size:clamp(30px,2.8vw,44px);line-height:1.08;margin:10px 0 16px}
 .ws-text>p:not(.where){color:#D9D6EC;max-width:46ch}
 .ws-text .btn{margin-top:26px}
-.word-panel{display:flex;flex-direction:column;justify-content:center;aspect-ratio:3/2;padding:8%;font:italic 500 clamp(36px,4.4vw,68px)/1.02 var(--serif);color:var(--house)}
+.word-panel{display:flex;flex-direction:column;justify-content:center;aspect-ratio:3/2;padding:8%;font:italic 400 clamp(36px,4.4vw,68px)/1.02 var(--serif);color:var(--house)}
 .word-panel.rose{background:var(--rose)}
 .word-panel.teal{background:var(--teal)}
 .empty{padding:40px 0;color:var(--mute)}
 .register{background:var(--house-2)}
 .reg-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 48px;align-items:start}
-.reg-group h3{display:flex;justify-content:space-between;align-items:baseline;font:500 clamp(26px,2.2vw,32px)/1.2 var(--serif);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.reg-group h3{display:flex;justify-content:space-between;align-items:baseline;font:400 clamp(26px,2.2vw,32px)/1.2 var(--serif);padding-bottom:12px;border-bottom:1px solid var(--line)}
 .reg-group h3 span{font:500 15px var(--sans);color:var(--mute)}
 .reg-group li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.4}
 .reg-group li span{display:block;color:var(--mute);font-size:14px}
@@ -560,44 +564,100 @@ img[src*="astrum-arrival"]{object-position:50% 100%}
 .reg-group li span{line-height:1.45}
 @media (max-width:620px){.discover-search>div{flex-wrap:wrap}.discover-search input,.discover-search .btn{width:100%;flex-basis:100%}}
 
-/* P2 typography. Bodoni Moda's hairlines are set by its optical-size axis, not its weight. With
-   font-optical-sizing:auto the browser chose opsz = font size, so headings of 24-130px drew their hairlines
-   (the whole left stroke of "A") at 0.2-0.35 CSS px and anti-aliasing faded them out. Pin the optical size by
-   role so hairlines stay near 0.7-1.3px; desktop headlines keep the higher-contrast cut. Archivo has no opsz axis.
-   The sturdier cuts are up to 2% wider, so the hero block above allows 15.5ch and a 6.6 divisor. */
-body{font-variation-settings:"opsz" 8}
-h2,.legacy-line,.word-panel{font-variation-settings:"opsz" 10}
-h1,.type-panel span{font-variation-settings:"opsz" 12}
-@media (min-width:901px){
-  h2,.legacy-line,.word-panel{font-variation-settings:"opsz" 16}
-  h1,.type-panel span{font-variation-settings:"opsz" 24}
-}
-.dlg-bar h2{font-variation-settings:"opsz" 6}
+/* Typography phase 3: Bodoni Moda and Archivo were replaced by Fraunces and Instrument Sans. The Bodoni-only
+   optical-size pins that lived here are gone; Fraunces is low-contrast at every optical size, so the browser's
+   automatic optical sizing is safe. */
 @media (max-width:650px){.hero-eyebrow{font-size:12px}}
-/* P2 planning form: calendar date with tentative / not decided yet, and budget ranges */
-.fields .when{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;min-width:0}
-.fields .when legend{font-size:15px;font-weight:600;margin-bottom:7px}
-/* Form-controls correction: the date on its own row, "tentative" beneath it, an OR rule, then "Not decided yet"
-   as a separate choice. States are exclusive; the selected one takes the studio's restrained teal accent. */
-/* The page declares color-scheme:dark, which drew these native controls dark on the light form: an unticked box looked
-   filled and the calendar icon was white on white. The date section uses the light scheme it sits on. */
-.when{color-scheme:light}
-.when-date{display:grid;gap:10px;justify-items:start}
+/* Enquiry form (typography and form-controls phase). One control system for the planning form on all six pages:
+   52px controls, 4px corners, hairline borders, Instrument Sans throughout, Fraunces for the one editorial choice,
+   and Matrix teal (#0C727E) for focus and selection. The section uses the light colour scheme it sits on, so native
+   parts (date fields, dropdown lists) draw light. Date behaviour and the serialized "date" value are unchanged. */
+.plan{color-scheme:light;--f-line:rgba(14,12,36,.22);--f-line-strong:rgba(14,12,36,.5);--f-accent:#0C727E;--f-accent-soft:#E6F2F3;--f-hint:#6C6888;--f-bad:#B3123F}
+@media (min-width:1001px){
+  .plan-in{grid-template-columns:minmax(0,4.5fr) minmax(0,7.5fr);gap:clamp(48px,6vw,104px)}
+  .plan-head{position:sticky;top:112px;align-self:start}
+}
+.plan form{gap:36px}
+.plan legend,.plan .fields label,.plan .fields .when legend{font:600 14px/1.4 var(--sans);letter-spacing:.01em;color:var(--ink)}
+.plan legend{margin-bottom:14px}
+/* occasion choices: quiet tags, not pills */
+.plan .chips{gap:8px}
+.plan .chips span{min-height:42px;padding:0 16px;border:1px solid var(--f-line);border-radius:4px;background:#fff;font:500 15px/1.25 var(--sans);color:var(--ink);transition:border-color .15s,background-color .15s,color .15s}
+.plan .chips label:hover span{border-color:var(--f-line-strong)}
+.plan .chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.plan .chips input:focus-visible+span{outline:2px solid var(--f-accent);outline-offset:3px}
+/* field grid: half or full width only, so no control ends up an arbitrary size */
+.plan .fields{gap:26px 20px}
+.plan .fields label{gap:10px}
+.plan .fields .when,.plan .fields label:has(select[name=budget]){grid-column:1/-1}
+/* text, date, select and textarea share one shape */
+.plan input:not([type=checkbox]):not([type=radio]):not([type=hidden]),.plan select,.plan textarea{width:100%;min-height:52px;padding:0 16px;border:1px solid var(--f-line);border-radius:4px;background-color:#fff;color:var(--ink);font:400 16px/1.4 var(--sans);letter-spacing:0;transition:border-color .15s,box-shadow .15s,background-color .15s}
+.plan textarea{min-height:144px;padding:14px 16px;line-height:1.55;resize:vertical}
+.plan ::placeholder{color:var(--f-hint);opacity:1}
+.plan input:not([type=checkbox]):not([type=radio]):hover:not(:disabled),.plan select:hover,.plan textarea:hover{border-color:var(--f-line-strong)}
+.plan input:not([type=checkbox]):not([type=radio]):focus,.plan select:focus,.plan textarea:focus{outline:2px solid transparent;border-color:var(--f-accent);box-shadow:0 0 0 1px var(--f-accent),0 0 0 5px rgba(12,114,126,.14)}
+.plan select{appearance:none;-webkit-appearance:none;padding-right:48px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%230E0C24' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:16px 16px;cursor:pointer;text-overflow:ellipsis}
+.plan select option{color:var(--ink)}
+.plan select[name=budget]:has(option[value=""]:checked){color:var(--f-hint)}
+/* date: a teal calendar mark replaces the browser glyph where the engine allows it (Firefox keeps its own) */
+@supports selector(::-webkit-calendar-picker-indicator){
+  .plan input[type=date]{position:relative;padding-right:52px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='%230C727E' stroke-width='1.5'%3E%3Crect x='2.75' y='4' width='14.5' height='13.25' rx='1.5'/%3E%3Cpath d='M2.75 8.25h14.5M6.5 2.25v3.5M13.5 2.25v3.5' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:20px 20px}
+  .plan input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0 0 0 auto;width:56px;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+}
+.plan input[type=date]::-webkit-datetime-edit,.plan input[type=date]::-webkit-datetime-edit-fields-wrapper{padding:0}
+.when[data-state=empty] input[type=date]::-webkit-datetime-edit{color:var(--f-hint)}
+/* checkboxes: drawn in CSS but still native checkboxes, so keyboard and screen readers are unchanged */
+.plan input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;min-height:0;margin:0;padding:0;border:1.5px solid rgba(14,12,36,.55);border-radius:3px;background:#fff center/14px 14px no-repeat;cursor:pointer;transition:background-color .15s,border-color .15s}
+.plan input[type=checkbox]:hover:not(:disabled){border-color:var(--ink)}
+.plan input[type=checkbox]:checked{background-color:var(--f-accent);border-color:var(--f-accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.4l2.9 2.9 6.1-6.6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.plan input[type=checkbox]:focus-visible{outline:2px solid var(--f-accent);outline-offset:3px}
+.plan input[type=checkbox]:disabled{cursor:not-allowed}
+@media (forced-colors:active){.plan input[type=checkbox]{appearance:auto;-webkit-appearance:auto}}
+/* When: date, then the tentative qualifier, then the deliberate alternative */
+.fields .when{grid-column:1/-1;display:flex;flex-direction:column;gap:0;min-width:0}
+.plan .fields .when legend{margin-bottom:10px}
+.when-date{display:grid;gap:12px;justify-items:start}
 .when-date input[type=date]{width:100%}
-.fields .when label.when-tentative,.fields .when label.when-undecided{flex-direction:row;font-weight:400;cursor:pointer}
-.fields .when label.when-tentative{align-items:center;gap:10px;min-height:32px;font-size:15px;color:var(--ink)}
-.when input[type=checkbox]{width:20px;height:20px;min-height:20px;margin:0;padding:0;flex:none;accent-color:#0c727e;cursor:pointer}
-.when-back{font-size:15px;font-weight:600;color:#0c727e;min-height:32px}
-.when-or{display:flex;align-items:center;gap:12px;margin:8px 0;color:var(--ink-mute);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-.when-or::before,.when-or::after{content:"";flex:1;height:1px;background:rgba(14,12,36,.16)}
-.fields .when label.when-undecided{align-items:flex-start;gap:12px;padding:14px 16px;border:1px solid rgba(14,12,36,.3);border-radius:6px;background:#fff;transition:border-color .2s,background .2s,box-shadow .2s}
-.fields .when label.when-undecided:hover{border-color:rgba(14,12,36,.5)}
-.when-undecided input{margin-top:2px}
-.when-undecided-text{display:grid;gap:3px}
-.when-undecided-title{font-size:16px;font-weight:600;color:var(--ink)}
-.when-undecided-note{font-size:14px;line-height:1.45;color:var(--ink-mute)}
-.when[data-state=date] .when-date input[type=date],.when[data-state=tentative] .when-date input[type=date]{border-color:#0c727e;box-shadow:inset 3px 0 0 #0c727e}
-.fields .when[data-state=undecided] label.when-undecided{border-color:#0c727e;background:#eaf5f6;box-shadow:inset 3px 0 0 #0c727e}
-.when input[type=date]:disabled{opacity:.45;cursor:not-allowed}
-.fields .when label.when-tentative:has(input:disabled){opacity:.45;cursor:not-allowed}
-.when input:focus-visible{outline:3px solid #0c727e;outline-offset:2px}
+.when[data-state=date] .when-date input[type=date],.when[data-state=tentative] .when-date input[type=date]{border-color:var(--f-accent);box-shadow:inset 3px 0 0 var(--f-accent)}
+.when[data-state=date] .when-date input[type=date]:focus,.when[data-state=tentative] .when-date input[type=date]:focus{box-shadow:inset 3px 0 0 var(--f-accent),0 0 0 1px var(--f-accent),0 0 0 5px rgba(12,114,126,.14)}
+.plan .when input[type=date]:disabled{opacity:1;color:var(--f-hint);background-color:#F4F3F8;border-color:rgba(14,12,36,.12);cursor:not-allowed}
+.fields .when label.when-tentative,.fields .when label.when-undecided{flex-direction:row;cursor:pointer}
+.fields .when label.when-tentative{align-items:center;gap:10px;min-height:28px;padding-left:2px;font:400 15px/1.4 var(--sans);letter-spacing:0;color:var(--ink-mute)}
+.when-tentative input[type=checkbox]{width:18px;height:18px;background-size:12px 12px}
+.when[data-state=tentative] label.when-tentative{color:var(--ink)}
+.fields .when label.when-tentative:has(input:disabled){opacity:.5;cursor:not-allowed}
+.when-back{justify-self:start;min-height:28px;font:600 14px/1.4 var(--sans);color:var(--f-accent);text-underline-offset:4px}
+.when-or{display:flex;align-items:center;gap:14px;margin:18px 0;color:var(--f-hint);font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.when-or::before,.when-or::after{content:"";flex:1;height:1px;background:rgba(14,12,36,.14)}
+.fields .when label.when-undecided{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--f-line);border-radius:4px;background:rgba(255,255,255,.45);font-weight:400;letter-spacing:0;transition:border-color .15s,background-color .15s,box-shadow .15s}
+.fields .when label.when-undecided:hover{border-color:var(--f-line-strong);background:#fff}
+.when-undecided input[type=checkbox]{width:22px;height:22px;border-radius:50%;background-size:13px 13px}
+.when-undecided-text{display:grid;gap:2px}
+.when-undecided-title{font:400 20px/1.25 var(--serif);letter-spacing:-.005em;color:var(--ink)}
+.when-undecided-note{font:400 14px/1.45 var(--sans);color:var(--ink-mute)}
+.fields .when[data-state=undecided] label.when-undecided{border-color:var(--f-accent);background:var(--f-accent-soft);box-shadow:inset 3px 0 0 var(--f-accent)}
+.when[data-state=undecided] .when-undecided-note{color:#24474D}
+/* consent, send, errors */
+/* consent reads as one sentence: the box sits in the margin and the privacy link flows with the text */
+.plan .consent{display:block;position:relative;padding-left:34px;font-size:15px;line-height:1.55;color:var(--ink-mute)}
+.plan .consent input[type=checkbox]{position:absolute;left:0;top:2px}
+.plan .consent .link{margin-left:4px}
+.plan .consent .link{color:var(--f-accent);font-weight:600}
+.plan form .btn{min-height:56px;min-width:232px;padding:0 32px;border-radius:4px;font:600 16px/1 var(--sans);letter-spacing:.01em;transition:background-color .2s}
+.plan form .btn-ink:hover{background:var(--f-accent)}
+.plan form .btn:focus-visible,.plan .link:focus-visible,.plan .direct a:focus-visible{outline:2px solid var(--f-accent);outline-offset:3px}
+.plan .invalid input:not([type=checkbox]):not([type=radio]),.plan .invalid select,.plan .invalid textarea,.plan .chips.invalid span,.plan .invalid input[type=checkbox]{border-color:var(--f-bad)}
+@media (max-width:760px){
+  .plan form{gap:30px}
+  .plan .fields{gap:20px}
+  .plan .fields label{gap:8px}
+  .plan .chips{gap:6px}
+  .plan .chips span{min-height:40px;padding:0 13px;font-size:14px}
+  .plan input:not([type=checkbox]):not([type=radio]):not([type=hidden]),.plan select{min-height:50px}
+  .plan textarea{min-height:128px}
+  .fields .when label.when-undecided{padding:14px 16px;gap:14px}
+  .when-undecided-title{font-size:19px}
+  .when-or{margin:14px 0}
+  .plan .consent{font-size:14px}
+  .plan form .btn{min-width:0}
+}
