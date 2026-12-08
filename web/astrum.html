@@ -13,8 +13,8 @@
 <link rel="icon" href="assets/logo-light.png" type="image/png">
 <link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="matrix.css">
-<link rel="stylesheet" href="studio.css?v=testimonials-20261128"></head>
+<link rel="stylesheet" href="matrix.css?v=ux2-20261208">
+<link rel="stylesheet" href="studio.css?v=ux2-20261208"></head>
 <body data-page="work">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top inner" id="top">
@@ -26,6 +26,7 @@
     <a href="craft.html">The craft</a>
     <a href="work.html" aria-current="page">Our work</a>
     <a href="index.html#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
     <button class="btn btn-teal" type="button" data-start="event">Plan your event</button>
   </nav>
 </header>
@@ -35,7 +36,7 @@
       <div class="plan-head">
         <h2 id="plan-title" class="display">House lights up. Tell us the occasion.</h2>
         <p>Seen something close to what you have in mind? Tell us the occasion and we will show you how it could work for your audience.</p>
-        <div class="direct">
+        <div class="direct" id="contact">
           <p>Prefer to talk it through?</p>
           <p><a href="tel:+916290869179">+91 62908 69179</a></p>
           <p><a href="https://wa.me/916290869179" target="_blank" rel="noopener">WhatsApp us</a></p>
@@ -61,8 +62,8 @@
         <div id="specialist-fields" class="fields specialist-fields" hidden><label>Talent or support required<select name="Specialism"><option>Singer or live band</option><option>Conference speaker</option><option>MC or moderator</option><option>Stand-up comedian</option><option>Dance troupe</option><option>Specialist act</option></select></label><label>Preferred name, style or topic<input name="Preference" maxlength="200" placeholder="Open to recommendations is fine"></label><label>Audience and language<input name="Audience and language" maxlength="200" placeholder="Who is attending? Preferred language?"></label><label>Session or performance duration<input name="Duration" maxlength="100" placeholder="e.g. 45 minutes, or please advise"></label></div><div id="destination-fields" class="fields specialist-fields" hidden><label>Hotel rooms needed<input name="Rooms" maxlength="100" placeholder="Approximate rooms and nights"></label><label>Departure cities and travel needs<input name="Travel" maxlength="200" placeholder="Flights, transfers, accompanying families"></label></div><p id="brief-context" class="brief-context" hidden></p><div class="fields">
           <label>Guests<select name="guests"><option value="">Not sure yet</option><option>Under 150</option><option>150–500</option><option>500–1,000</option><option>More than 1,000</option></select></label>
           <label>City or destination<input name="city" maxlength="200" placeholder="Kolkata, Dubai, open to ideas"></label>
-          <label>When<input name="date" maxlength="100" placeholder="Month, or to be decided"></label>
-          <label>Indicative budget<input name="budget" maxlength="100" placeholder="A range, or please advise"></label>
+          <fieldset class="when"><legend>When</legend><input type="hidden" name="date" value=""><div class="when-pick"><input type="date" id="brief-date" aria-label="Preferred event date"><label class="tick"><input type="checkbox" id="brief-date-tentative"> Tentative</label></div><label class="tick"><input type="checkbox" id="brief-date-undecided"> Not decided yet</label></fieldset>
+          <label>Indicative budget<select name="budget"><option value="">Select a range</option><option>Below ₹5 lakhs</option><option>₹5–10 lakhs</option><option>₹10–25 lakhs</option><option>₹25–50 lakhs</option><option>₹50 lakhs–₹1 crore</option><option>Above ₹1 crore</option><option>Please advise</option></select></label>
           <label class="wide">What must this event achieve?<textarea name="brief" id="brief-text" rows="4" maxlength="2500" required placeholder="The audience, the purpose and what people should feel or take away"></textarea></label>
           <label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
           <label>Organisation<input name="company" autocomplete="organization" maxlength="150" required></label>
@@ -81,7 +82,8 @@
   <a href="index.html" class="foot-logo"><img src="assets/logo-light.png" alt="Matrix Events home" width="456" height="490" loading="lazy"></a>
   <div>
     <p>Events, experiences and entertainment from Kolkata to the world. Since 2000.</p>
-    <p class="foot-nav"><a href="what-we-create.html">What we create</a><a href="talent.html">Talent</a><a href="craft.html">The craft</a><a href="work.html">Our work</a><a href="index.html#testimonials">Testimonials</a></p>
+    <p class="foot-nav"><a href="what-we-create.html">What we create</a><a href="talent.html">Talent</a><a href="craft.html">The craft</a><a href="work.html">Our work</a><a href="index.html#testimonials">Testimonials</a><a href="#contact">Contact</a></p>
+    <p class="foot-contact"><a href="tel:+916290869179">+91 62908 69179</a><a href="https://wa.me/916290869179" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:accounts@matrixdirect.in">accounts@matrixdirect.in</a></p>
   </div>
   <p class="foot-links"><a href="https://www.linkedin.com/company/matrixintegrated/" target="_blank" rel="noopener">LinkedIn</a><button type="button" class="link" data-privacy>Privacy</button><span>© <span id="year">2026</span> Matrix Events</span></p>
 </footer>
@@ -111,6 +113,6 @@
   </div>
 </dialog>
 
-<script src="matrix.js?v=testimonials-20261128"></script><script src="studio.js"></script>
+<script src="matrix.js?v=ux2-20261208"></script><script src="studio.js"></script>
 </body>
 </html>

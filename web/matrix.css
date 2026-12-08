@@ -57,8 +57,24 @@ ul,ol{padding:0;list-style:none}
 .hero{position:relative;min-height:max(640px,100svh);display:flex;align-items:flex-end;overflow:hidden;background:var(--house)}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(0deg,var(--house) 0%,rgba(14,12,36,.72) 34%,rgba(14,12,36,.18) 68%,rgba(14,12,36,.45) 100%),radial-gradient(ellipse at 20% 100%,rgba(14,12,36,.7),transparent 60%)}
-.hero-copy{position:relative;z-index:2;width:100%;max-width:calc(var(--max) + 2*var(--pad));margin-inline:auto;padding:0 var(--pad) clamp(96px,13vh,150px)}
-.hero h1{font-size:clamp(58px,10vw,168px);line-height:.92;letter-spacing:-.025em;max-width:11ch}
+.hero-copy{position:relative;z-index:2;width:100%;max-width:calc(var(--max) + 2*var(--pad));margin-inline:auto;padding:0 var(--pad) 110px}
+/* UX-01: the one place the hero headline is sized (homepage and Talent). Phones size it to the longest
+   line, so "Peace of mind." holds one line and "Extraordinary" never clips; short landscape screens size
+   it to the height so the first call to action stays in view. */
+.hero h1{font-size:clamp(60px,9vw,142px);line-height:.92;letter-spacing:-.025em;max-width:15.5ch}
+@media (max-width:650px){
+  .hero{min-height:max(560px,100vh);min-height:max(560px,100svh)}
+  .hero h1{font-size:clamp(40px,calc((100vw - 2 * var(--pad)) / 6.6),64px)}
+  .hero-copy{padding-top:104px;padding-bottom:92px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .hero,.hero.hero-inner{min-height:100vh;min-height:100svh}
+  .hero h1{font-size:clamp(36px,11.5vh,64px);max-width:none}
+  .hero-copy{padding-top:88px;padding-bottom:72px}
+  .hero .hero-eyebrow{margin-top:16px}
+  .hero .hero-lede{max-width:64ch}
+  .hero .actions{margin-top:18px}
+}
 .hero h1 span{display:block}
 .hero-lede{max-width:40ch;margin-top:28px;font-size:clamp(17px,1.35vw,20px);color:#E4E1F2}
 .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
@@ -76,7 +92,8 @@ ul,ol{padding:0;list-style:none}
 @keyframes houselights{from{opacity:0}to{opacity:1}}
 
 /* legacy */
-.legacy{background:var(--house);padding-top:clamp(56px,7vw,110px)}
+.legacy{background:var(--house);padding-top:clamp(56px,7vw,110px);padding-bottom:clamp(64px,8vw,120px)}
+.legacy>.kicker{margin-bottom:18px}
 .legacy-line{font-size:clamp(32px,4.4vw,68px);line-height:1.1;padding-right:min(28%,380px)}
 .legacy-foot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px 80px;margin-top:clamp(40px,5vw,72px);padding-top:28px;border-top:1px solid var(--line)}
 .legacy-foot>p{color:var(--mute);max-width:46ch}
@@ -100,6 +117,8 @@ ul,ol{padding:0;list-style:none}
 .stage{position:sticky;top:110px;aspect-ratio:4/3;overflow:hidden;background:var(--house);border-radius:2px}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity .6s ease,transform 1.2s ease}
 .stage img.on{opacity:1;transform:none}
+/* UX-02: hidden stage pictures wait until the section approaches, so moving it up adds no initial requests */
+.stage:not(.armed) img:not(.on){display:none}
 .stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,transparent 40%,rgba(14,12,36,.55) 100%);pointer-events:none}
 .m-only{display:none}
 
@@ -195,8 +214,9 @@ form .btn{justify-self:start;min-width:200px}
 .foot img{height:64px;width:auto}
 .foot-links{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
 .foot-links a,.foot-links .link{color:var(--ivory)}
-.float{position:fixed;right:var(--pad);bottom:22px;z-index:35;display:flex;gap:10px;align-items:center;transition:opacity .3s,transform .3s}
-.float.away{opacity:0;transform:translateY(16px);pointer-events:none}
+.float{position:fixed;right:var(--pad);bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:35;display:flex;gap:10px;align-items:center;transition:opacity .3s,transform .3s,visibility 0s}
+/* UX-03: when faded out, the floating controls also leave the tab order (visibility switches after the fade) */
+.float.away,.menu-open .float{opacity:0;transform:translateY(16px);pointer-events:none;visibility:hidden;transition:opacity .3s,transform .3s,visibility 0s linear .3s}
 .float .btn{box-shadow:0 10px 30px rgba(0,0,0,.35);display:none}
 .wa{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 dialog{width:min(980px,94vw);max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:6px;background:var(--house-2);color:var(--ivory);overflow:auto}
@@ -221,17 +241,19 @@ dialog::backdrop{background:rgba(6,5,18,.82);backdrop-filter:blur(4px)}
   .story,.story.flip{grid-template-columns:1fr}
   .story.flip>img{order:0}
 }
-/* phone */
-@media (max-width:760px){
+/* UX-03: compact header and menu up to 900px, so seven header items never crowd a tablet */
+@media (max-width:900px){
   .top{height:72px}
   .brand img{height:48px}
   .menu{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:rgba(14,12,36,.5);color:var(--ivory);font:500 15px/1 var(--sans);cursor:pointer}
-  #nav{position:fixed;inset:72px 0 auto;display:none;flex-direction:column;align-items:stretch;gap:0;padding:8px var(--pad) 24px;background:var(--house);border-bottom:1px solid var(--line)}
+  #nav{position:fixed;inset:72px 0 auto;display:none;flex-direction:column;align-items:stretch;gap:0;padding:8px var(--pad) 24px;background:var(--house);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(6,5,18,.45);max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain}
   #nav.open{display:flex}
   #nav a:not(.btn){padding:16px 0;font-size:20px;border-bottom:1px solid var(--line)}
-  #nav .btn{margin-top:18px;min-height:50px}
-  .hero{min-height:max(600px,92svh)}
-  .hero-copy{padding-bottom:120px}
+  #nav a[aria-current=page]{color:var(--teal);text-decoration-color:var(--teal)}
+  #nav .btn{margin-top:18px;min-height:50px;flex:none}
+}
+/* phone */
+@media (max-width:760px){
   .now{justify-content:flex-start;font-size:13px;bottom:22px}
   .now #now-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .reel-toggle{margin-left:auto;flex:none}
@@ -242,7 +264,8 @@ dialog::backdrop{background:rgba(6,5,18,.82);backdrop-filter:blur(4px)}
   .credits>p:first-child{font-size:22px}
   form .btn{justify-self:stretch}
   .foot{grid-template-columns:1fr;padding-bottom:120px}
-  .float{right:16px;left:16px;bottom:14px}
+  .float{right:max(16px,env(safe-area-inset-right,0px));left:max(16px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+  .legacy-line{padding-right:0}
   .float .btn{flex:1;display:inline-flex}
 }
 @media (prefers-reduced-motion:reduce){
@@ -252,7 +275,6 @@ dialog::backdrop{background:rgba(6,5,18,.82);backdrop-filter:blur(4px)}
 
 /* ===== inner pages ===== */
 .hero-inner{min-height:max(560px,80svh)}
-.hero-inner h1{font-size:clamp(54px,8.4vw,140px)}
 .more{margin-top:44px}
 .where{font-size:15px;color:var(--teal)}
 .incl{margin:24px 0 30px;border-top:1px solid var(--line)}
@@ -408,7 +430,7 @@ dialog::backdrop{background:rgba(6,5,18,.82);backdrop-filter:blur(4px)}
 .ws-media{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ws-media .shot-main{grid-column:1/-1}
 .ws-media .shot-main img{aspect-ratio:3/2}
-.ws-text h2{font-size:clamp(30px,2.8vw,44px);line-height:1.08;margin:10px 0 16px}
+.ws-text h2,.ws-text h3{font-size:clamp(30px,2.8vw,44px);line-height:1.08;margin:10px 0 16px}
 .ws-text>p:not(.where){color:#D9D6EC;max-width:46ch}
 .ws-text .btn{margin-top:26px}
 .word-panel{display:flex;flex-direction:column;justify-content:center;aspect-ratio:3/2;padding:8%;font:italic 500 clamp(36px,4.4vw,68px)/1.02 var(--serif);color:var(--house)}
@@ -433,6 +455,8 @@ dialog::backdrop{background:rgba(6,5,18,.82);backdrop-filter:blur(4px)}
 /* footer #nav */
 .foot-nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:8px}
 .foot-nav a{color:var(--ivory)}
+.foot-contact{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:10px}
+.foot-contact a{color:var(--ivory);text-underline-offset:4px}
 
 @media (max-width:1000px){
   .ph-grid,.ch-grid,.ev-grid,.rig,.wstory{grid-template-columns:1fr}
@@ -465,25 +489,27 @@ img[src*="astrum-arrival"]{object-position:50% 100%}
 .ws-media .shot-main img[src*="vienna"]{aspect-ratio:700/264}
 
 /* Editorial trust and archive experience — Dec 2026 */
-.hero h1{font-size:clamp(50px,8vw,132px);max-width:15ch}
 .hero-lede{max-width:52ch}
 .mx-hero-contact{display:inline-flex;align-items:center;min-height:50px;font-weight:600;text-underline-offset:5px}
 .mx-promise{background:var(--light);color:var(--ink);padding-block:clamp(66px,8vw,120px)}
 .mx-promise-inner{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,7vw,110px);align-items:start}
 .mx-promise h2,.mx-archive-call h2,.mx-share h2{font-size:clamp(42px,5.5vw,88px);line-height:.99;margin:14px 0 24px}
-.mx-promise .kicker{color:var(--teal-deep)}
+.mx-promise .kicker{color:#0c727e}
 .mx-promise .btn-ghost{color:var(--ink);border-color:var(--ink-mute)}
 .mx-promise .btn-ghost:hover{background:#e1dfe9}
 .mx-intro{font-size:clamp(18px,1.5vw,23px);max-width:42ch;color:var(--ink-mute)}
 .mx-principles{display:grid;grid-template-columns:1fr 1fr;gap:24px 36px}
 .mx-principles article{border-top:1px solid #aaa6bd;padding-top:16px}
-.mx-principles article span{color:var(--teal-deep);font-size:13px;font-weight:700;letter-spacing:.08em}
+.mx-principles article span{color:#0c727e;font-size:13px;font-weight:700;letter-spacing:.08em}
 .mx-principles h3{font-size:20px;line-height:1.2;margin:12px 0 9px}
 .mx-principles p{color:var(--ink-mute);font-size:16px}
 .mx-evidence{padding:clamp(26px,4vw,62px);background:var(--house-3);border:1px solid var(--line)}
 .mx-evidence h3{font-size:clamp(32px,3.4vw,54px);line-height:1.1;margin:15px 0 28px}
 .mx-evidence .link{display:inline-block;margin-top:24px}
-.mx-archive-call{background:var(--house-2)}
+.mx-archive-call{background:var(--house)}
+/* UX-02: homepage rhythm. Labels above flagship work, and a hairline between the studio and the brief */
+.work-head .kicker{margin-bottom:16px}
+.studio+.plan{border-top:1px solid rgba(14,12,36,.12)}
 .mx-archive-call h2{max-width:16ch}
 .mx-archive-call p:not(.kicker){max-width:64ch;color:var(--mute)}
 .mx-archive-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:32px 0}
@@ -495,9 +521,9 @@ img[src*="astrum-arrival"]{object-position:50% 100%}
 .mx-register-tools input{flex:1;min-width:0;background:var(--house);border:1px solid var(--line);color:var(--ivory);border-radius:8px;min-height:50px;padding:12px 16px;font:inherit}
 .mx-register-tools input::placeholder{color:var(--mute)}
 .mx-register-tools p{margin-top:10px;color:var(--mute);font-size:14px}
-.mx-event-link{border:0;background:transparent;color:var(--ivory);font:inherit;text-align:left;padding:4px 0;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}
+.mx-event-link{display:block;border:0;background:transparent;color:var(--ivory);font:inherit;text-align:left;padding:4px 0;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}
 .mx-event-link:hover,.mx-event-link:focus-visible{text-decoration-color:var(--teal);color:var(--teal)}
-.reg-group li small{display:block;font-size:11px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase;margin-top:4px}
+.reg-group li small{display:inline-block;font-size:12px;color:#CFCBEA;letter-spacing:.06em;text-transform:uppercase;margin-top:6px;padding:2px 8px;border:1px solid var(--line);border-radius:999px}
 .mx-register-end{margin-top:52px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid var(--line);padding-top:30px}
 .mx-register-end p{max-width:60ch;color:var(--mute)}
 .mx-share{background:var(--house-3);padding-block:clamp(50px,7vw,100px)}
@@ -507,5 +533,53 @@ img[src*="astrum-arrival"]{object-position:50% 100%}
 .mx-share-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .mx-share-status{flex-basis:100%;font-size:14px;min-height:1.5em}
 @media(max-width:1000px){.mx-promise-inner,.mx-share-inner{grid-template-columns:1fr}}
-@media(max-width:620px){.hero h1{font-size:clamp(44px,10.5vw,65px)}.mx-principles{grid-template-columns:1fr}.mx-archive-photos{grid-template-columns:1fr}.mx-register-end{align-items:flex-start;flex-direction:column}.mx-register-tools>div{flex-wrap:wrap}.mx-register-tools input{width:100%;flex-basis:100%}.mx-share-actions .btn{width:100%}}
+@media(max-width:620px){.mx-principles{grid-template-columns:1fr}.mx-archive-photos{grid-template-columns:1fr}.mx-register-end{align-items:flex-start;flex-direction:column}.mx-register-tools>div{flex-wrap:wrap}.mx-register-tools input{width:100%;flex-basis:100%}.mx-share-actions .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero h1 span,.hero-lede,.hero .actions{animation:none!important}}
+
+/* UX-04: one discovery bar for featured stories and the complete archive */
+.discover{display:grid;gap:18px;margin-top:clamp(36px,4vw,56px)}
+.discover .filters,.discover .filter-count{margin-top:0}
+.discover-search label{display:block;font-weight:600;margin-bottom:10px;max-width:60ch}
+.discover-search>div{display:flex;gap:12px;align-items:center;max-width:820px}
+.discover-search input{flex:1;min-width:0;min-height:50px;padding:12px 16px;background:var(--house-2);border:1px solid rgba(243,240,250,.32);border-radius:8px;color:var(--ivory);font:inherit}
+.discover-search input::placeholder{color:var(--mute)}
+.discover-search input:focus{outline:3px solid var(--teal);outline-offset:2px;border-color:var(--teal)}
+.discover .btn[disabled]{opacity:.45;cursor:default}
+.filter-count{font-size:16px;color:#D9D6EC}
+.discover-jump{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px}
+.discover-jump a{color:var(--teal);text-underline-offset:4px}
+.stories-head{margin-bottom:clamp(20px,3vw,40px)}
+.stories-head .kicker,.archive-head .kicker{margin-bottom:14px}
+.mx-register-tools #archive-count{margin-top:0;color:var(--ivory);font-size:17px;font-weight:600}
+.register-actions{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.register-actions a,.register-actions .link{color:var(--teal);font-size:15px;text-underline-offset:4px}
+.empty-state{padding:32px 0;color:var(--mute);max-width:60ch}
+.empty-state p{font-size:18px;color:#D9D6EC}
+.empty-state p+p{margin-top:10px;font-size:16px;color:var(--mute)}
+.empty-state .link{color:var(--teal);font-size:16px}
+.reg-group li span{line-height:1.45}
+@media (max-width:620px){.discover-search>div{flex-wrap:wrap}.discover-search input,.discover-search .btn{width:100%;flex-basis:100%}}
+
+/* P2 typography. Bodoni Moda's hairlines are set by its optical-size axis, not its weight. With
+   font-optical-sizing:auto the browser chose opsz = font size, so headings of 24-130px drew their hairlines
+   (the whole left stroke of "A") at 0.2-0.35 CSS px and anti-aliasing faded them out. Pin the optical size by
+   role so hairlines stay near 0.7-1.3px; desktop headlines keep the higher-contrast cut. Archivo has no opsz axis.
+   The sturdier cuts are up to 2% wider, so the hero block above allows 15.5ch and a 6.6 divisor. */
+body{font-variation-settings:"opsz" 8}
+h2,.legacy-line,.word-panel{font-variation-settings:"opsz" 10}
+h1,.type-panel span{font-variation-settings:"opsz" 12}
+@media (min-width:901px){
+  h2,.legacy-line,.word-panel{font-variation-settings:"opsz" 16}
+  h1,.type-panel span{font-variation-settings:"opsz" 24}
+}
+.dlg-bar h2{font-variation-settings:"opsz" 6}
+@media (max-width:650px){.hero-eyebrow{font-size:12px}}
+/* P2 planning form: calendar date with tentative / not decided yet, and budget ranges */
+.fields .when{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fields .when legend{font-size:15px;font-weight:600;margin-bottom:7px}
+.when-pick{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.when-pick input[type=date]{flex:1 1 180px;width:auto}
+.fields label.tick{flex-direction:row;align-items:center;gap:10px;min-height:32px;font-weight:400}
+.fields label.tick input{width:20px;min-height:20px;height:20px;margin:0;flex:none;accent-color:var(--ink)}
+.when input[type=date]:disabled{opacity:.45}
+.fields label.tick:has(input:disabled){opacity:.5}
